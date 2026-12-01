@@ -250,6 +250,8 @@ metrics:
       - port: main
         path: /metrics/prometheus
 
+# proxyProtocol creates a Traefik ServersTransportTCP per route and references it
+# from the IngressRouteTCP (requires Traefik >= v3.5.2 CRDs).
 ingressRouteTCP:
   smtp:
     enabled: true

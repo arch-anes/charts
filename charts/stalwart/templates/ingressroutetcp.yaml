@@ -17,8 +17,7 @@ spec:
         - name: {{ include "tc.v1.common.lib.chart.names.fullname" $ }}
           port: {{ $name }}
           {{- if $config.proxyProtocol }}
-          proxyProtocol:
-            {{- toYaml $config.proxyProtocol | nindent 12 }}
+          serversTransport: {{ include "tc.v1.common.lib.chart.names.fullname" $ }}-{{ $name }}
           {{- end }}
   {{- if $config.tls }}
   tls:
