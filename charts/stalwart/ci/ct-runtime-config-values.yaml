@@ -1,0 +1,20 @@
+# the chart runs Stalwart in recovery mode by default, where the management
+# API listens on 8080
+service:
+  ports:
+    http: 8080
+
+runtimeConfig:
+  - "@type": upsert
+    object: Domain
+    matchOn:
+      - name
+    value:
+      example:
+        name: example.test
+        description: ${DOMAIN_DESCRIPTION}
+
+runtimeConfigJob:
+  env:
+    - name: DOMAIN_DESCRIPTION
+      value: Domain configured by Helm

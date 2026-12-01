@@ -1,0 +1,106 @@
+{{- if .Values.webclients.bulwarkLite.enabled }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "stalwart-mail.fullname" . }}-bulwarklite
+  labels:
+    {{- include "stalwart-mail.labels" . | nindent 4 }}
+    app.kubernetes.io/component: bulwarklite
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.webclients.bulwarkLite.replicaCount }}
+  {{- end }}
+  {{- with .Values.webclients.bulwarkLite.updateStrategy }}
+  updateStrategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "stalwart-mail.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: bulwarklite
+  template:
+    metadata:
+      annotations:
+        hash-config: {{ include (print $.Template.BasePath "/bulwark-lite/configmap.yaml") . | sha256sum }}
+        {{- with .Values.webclients.bulwarkLite.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "stalwart-mail.labels" . | nindent 8 }}
+        app.kubernetes.io/component: bulwarklite
+        {{- with .Values.webclients.bulwarkLite.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "stalwart-mail.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.webclients.bulwarkLite.podSecurityContext | nindent 8 }}
+      containers:
+        - name: {{ .Chart.Name }}-bulwarklite
+          securityContext:
+            {{- toYaml .Values.webclients.bulwarkLite.securityContext | nindent 12 }}
+          {{- with .Values.webclients.bulwarkLite.image }}
+          image: "{{ coalesce $.Values.global.image.registry .registry }}/{{ .repository }}:{{ .tag }}"
+          imagePullPolicy: {{ coalesce $.Values.global.image.pullPolicy .pullPolicy }}
+          {{- end }}
+          env:
+            {{- range $name, $value := .Values.webclients.bulwarkLite.env }}
+            {{- if (kindIs "map" $value) }}
+            - name: {{ $name | quote }}
+              {{- tpl (toYaml $value) $ | nindent 14 }}
+            {{- else }}
+            - name: {{ $name | quote }}
+              value: {{ tpl $value $ | quote }}
+            {{- end }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          {{- with .Values.webclients.bulwarkLite.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.webclients.bulwarkLite.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.webclients.bulwarkLite.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.webclients.bulwarkLite.resources | nindent 12 }}
+          volumeMounts:
+            - name: config
+              mountPath: "/usr/share/nginx/html/config.json"
+              subPath: "config.json"
+              readOnly: true
+            {{- with .Values.webclients.bulwarkLite.volumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+      volumes:
+        - name: "config"
+          configMap:
+            name: {{ include "stalwart-mail.fullname" . }}-bulwarklite
+        {{- with .Values.webclients.bulwarkLite.volumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.webclients.bulwarkLite.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.webclients.bulwarkLite.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.webclients.bulwarkLite.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}
