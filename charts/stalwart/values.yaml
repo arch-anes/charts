@@ -491,14 +491,11 @@ service:
     http: 8080
     https: 443
 
+# Stalwart rejects loopback X-Forwarded-For values, so probes must not set it.
 livenessProbe:
   httpGet:
     path: /healthz/live
     port: http
-    httpHeaders:
-      # -- send fake X-Forwarded-For for not generate warnings
-      - name: "X-Forwarded-For"
-        value: "127.0.0.1"
   initialDelaySeconds: 5
   periodSeconds: 10
 
@@ -506,12 +503,15 @@ readinessProbe:
   httpGet:
     path: /healthz/ready
     port: http
-    httpHeaders:
-      # -- send fake X-Forwarded-For for not generate warnings
-      - name: "X-Forwarded-For"
-        value: "127.0.0.1"
   initialDelaySeconds: 30
   periodSeconds: 10
+
+startupProbe:
+  httpGet:
+    path: /healthz/live
+    port: http
+  failureThreshold: 30
+  periodSeconds: 5
 
 ingress:
   enabled: false

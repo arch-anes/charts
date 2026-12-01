@@ -213,7 +213,6 @@ resources.
 | ingress.hosts[1].paths[0].path | string | `"/"` |  |
 | ingress.hosts[1].paths[0].pathType | string | `"ImplementationSpecific"` |  |
 | ingress.tls | list | `[]` |  |
-| livenessProbe.httpGet.httpHeaders[0] | object | `{"name":"X-Forwarded-For","value":"127.0.0.1"}` | send fake X-Forwarded-For for not generate warnings |
 | livenessProbe.httpGet.path | string | `"/healthz/live"` |  |
 | livenessProbe.httpGet.port | string | `"http"` |  |
 | livenessProbe.initialDelaySeconds | int | `5` |  |
@@ -230,7 +229,6 @@ resources.
 | podAnnotations | object | `{}` |  |
 | podLabels | object | `{}` |  |
 | podSecurityContext | object | `{"fsGroup":2000}` | Pod security context for the Stalwart pod. The official image runs as UID/GID 2000; fsGroup makes persistent volumes writable. |
-| readinessProbe.httpGet.httpHeaders[0] | object | `{"name":"X-Forwarded-For","value":"127.0.0.1"}` | send fake X-Forwarded-For for not generate warnings |
 | readinessProbe.httpGet.path | string | `"/healthz/ready"` |  |
 | readinessProbe.httpGet.port | string | `"http"` |  |
 | readinessProbe.initialDelaySeconds | int | `30` |  |
@@ -257,6 +255,10 @@ resources.
 | serviceAccount.automount | bool | `true` | Automatically mount a ServiceAccount's API credentials? |
 | serviceAccount.create | bool | `false` | Specifies whether a service account should be created |
 | serviceAccount.name | string | `""` | The name of the service account to use. If not set and create is true, a name is generated using the fullname template |
+| startupProbe.failureThreshold | int | `30` |  |
+| startupProbe.httpGet.path | string | `"/healthz/live"` |  |
+| startupProbe.httpGet.port | string | `"http"` |  |
+| startupProbe.periodSeconds | int | `5` |  |
 | tolerations | list | `[]` |  |
 | traefik.enabled | bool | `false` |  |
 | traefik.ports.https.entrypoint | string | `"websecure"` |  |
