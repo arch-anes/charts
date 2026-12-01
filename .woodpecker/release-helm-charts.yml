@@ -32,7 +32,7 @@ steps:
         git config user.email "woodpecker@users.noreply.woodpecker-ci.org"
         push_url=$(echo "${CI_REPO_CLONE_URL}" | sed "s#://#://x-access-token:$token@#")
         git remote set-url origin "$push_url"
-      - for chart in charts/*/; do helm dependency build "$chart"; done
+      - for chart in charts/*/; do helm dependency update "$chart"; done
       - mkdir -p ./artifacts
       - for chart in charts/*/; do helm package "$chart" -d ./artifacts; done
       - git fetch origin gh-pages || true
