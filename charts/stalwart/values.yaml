@@ -78,15 +78,15 @@ runtimeConfigJob:
     # @section -- Runtime Configuration
     pullPolicy: IfNotPresent
   rendererImage:
-    # -- Renderer image registry (requires a shell and envsubst, or apk to install it).
+    # -- Renderer image registry (requires a shell, wget, and envsubst).
     # @section -- Runtime Configuration
-    registry: docker.io
+    registry: ghcr.io
     # -- Renderer image repository.
     # @section -- Runtime Configuration
-    repository: alpine
+    repository: trueforge-org/ubuntu
     # -- Renderer image tag.
     # @section -- Runtime Configuration
-    tag: "3.24"
+    tag: "26.04"
     # -- Renderer image pull policy.
     # @section -- Runtime Configuration
     pullPolicy: IfNotPresent
