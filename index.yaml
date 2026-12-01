@@ -3,7 +3,7 @@ entries:
   affine:
   - apiVersion: v2
     appVersion: 0.25.2
-    created: "2026-12-01T23:32:51.963256189Z"
+    created: "2026-12-01T23:44:19.841632031Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -23,7 +23,7 @@ entries:
   appflowy:
   - apiVersion: v2
     appVersion: 0.9.64
-    created: "2026-12-01T23:32:52.020954734Z"
+    created: "2026-12-01T23:44:19.900502581Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -47,13 +47,13 @@ entries:
   chaptarr:
   - apiVersion: v2
     appVersion: 0.9.1000
-    created: "2026-12-01T23:32:52.264979016Z"
+    created: "2026-12-01T23:44:20.126490452Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
       version: 32.9.0
     description: An audiobook and eBook collection manager
-    digest: a5fe87e41534bb2f8dd39a52942d77f78f202355bf4331df2cc7c6e915da4139
+    digest: 153d1915af2c10fc7582569a73d52757cc6603eb1441f4ed55aa0d925b360e1c
     name: chaptarr
     type: application
     urls:
@@ -61,7 +61,7 @@ entries:
     version: 0.1.6
   - apiVersion: v2
     appVersion: 0.9.1000
-    created: "2026-12-01T23:32:52.217346258Z"
+    created: "2026-12-01T23:44:20.082672378Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -75,7 +75,7 @@ entries:
     version: 0.1.5
   - apiVersion: v2
     appVersion: 0.9.1000
-    created: "2026-12-01T23:32:52.170494024Z"
+    created: "2026-12-01T23:44:20.043191072Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -89,7 +89,7 @@ entries:
     version: 0.1.4
   - apiVersion: v2
     appVersion: 0.9.1000
-    created: "2026-12-01T23:32:52.124775251Z"
+    created: "2026-12-01T23:44:19.998228201Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -103,7 +103,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 0.9.999
-    created: "2026-12-01T23:32:52.099131403Z"
+    created: "2026-12-01T23:44:19.971360246Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -117,7 +117,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 0.9.965
-    created: "2026-12-01T23:32:52.072148109Z"
+    created: "2026-12-01T23:44:19.94742735Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -131,7 +131,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 0.9.958
-    created: "2026-12-01T23:32:52.044396564Z"
+    created: "2026-12-01T23:44:19.922866774Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -146,9 +146,9 @@ entries:
   generic:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T23:32:52.266477814Z"
+    created: "2026-12-01T23:44:20.127926655Z"
     description: A generic Helm chart for Kubernetes
-    digest: 9a44bfb1093e6f87c52edc5e5eec9e329131a0d742f9b38b9c17f051d855befd
+    digest: fc140094c243e31573a630b5ac0ecfc96f288d5b0300652fda8ddcee9c68f362
     name: generic
     type: application
     urls:
@@ -156,7 +156,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T23:32:52.265954688Z"
+    created: "2026-12-01T23:44:20.127475682Z"
     description: A generic Helm chart for Kubernetes
     digest: 0e4ce8f90dce659cf6f12ecaa6d4a6b68754328527d7646958319135df3b1aa5
     name: generic
@@ -166,7 +166,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T23:32:52.265496209Z"
+    created: "2026-12-01T23:44:20.127005665Z"
     description: A generic Helm chart for Kubernetes
     digest: 90cefe45508a3edf31275601945b3e24ca306838d1e1b7873095559aecb85372
     name: generic
@@ -177,13 +177,13 @@ entries:
   gotify:
   - apiVersion: v2
     appVersion: 3.1.1
-    created: "2026-12-01T23:32:52.489639217Z"
+    created: "2026-12-01T23:44:20.327735288Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
       version: 32.9.0
     description: A simple server for sending and receiving messages
-    digest: 37521054df6ecb13542768dbb30d325e985bb351b536f8213ec7dbbdec5057cf
+    digest: 820e33963bc0b12f5cddb05be5bacc4966dbdb369f7b3658a3dec5a2cc1e5784
     name: gotify
     type: application
     urls:
@@ -191,7 +191,7 @@ entries:
     version: 1.0.6
   - apiVersion: v2
     appVersion: 3.1.1
-    created: "2026-12-01T23:32:52.445361168Z"
+    created: "2026-12-01T23:44:20.28244533Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -205,7 +205,7 @@ entries:
     version: 1.0.5
   - apiVersion: v2
     appVersion: 3.1.1
-    created: "2026-12-01T23:32:52.40116604Z"
+    created: "2026-12-01T23:44:20.247661012Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -219,7 +219,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: 3.1.1
-    created: "2026-12-01T23:32:52.356019597Z"
+    created: "2026-12-01T23:44:20.206762355Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -233,7 +233,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: 3.1.0
-    created: "2026-12-01T23:32:52.332469714Z"
+    created: "2026-12-01T23:44:20.183575558Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -247,7 +247,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 3.0.0
-    created: "2026-12-01T23:32:52.31073069Z"
+    created: "2026-12-01T23:44:20.161151696Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -261,7 +261,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 3.0.0
-    created: "2026-12-01T23:32:52.287418061Z"
+    created: "2026-12-01T23:44:20.147670692Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -276,13 +276,13 @@ entries:
   llama-cpp:
   - apiVersion: v2
     appVersion: b12888
-    created: "2026-12-01T23:32:55.081315471Z"
+    created: "2026-12-01T23:44:22.951614929Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
       version: 32.9.0
     description: A Helm chart for llama.cpp server based on trueforge common library
-    digest: 3e02d417343bdffb88ee8e56c386cf1e83ff1ded720bbe512a0978085717f122
+    digest: dac63ddca379736fa68726172eaff5d914a1cd0c5ba3c4cbeb907fe8805a522e
     name: llama-cpp
     type: application
     urls:
@@ -290,7 +290,7 @@ entries:
     version: 1.2.91
   - apiVersion: v2
     appVersion: b12855
-    created: "2026-12-01T23:32:55.036089213Z"
+    created: "2026-12-01T23:44:22.904196135Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -304,7 +304,7 @@ entries:
     version: 1.2.90
   - apiVersion: v2
     appVersion: b12843
-    created: "2026-12-01T23:32:54.970222909Z"
+    created: "2026-12-01T23:44:22.833169154Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -318,7 +318,7 @@ entries:
     version: 1.2.89
   - apiVersion: v2
     appVersion: b12826
-    created: "2026-12-01T23:32:54.928590372Z"
+    created: "2026-12-01T23:44:22.789025468Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -332,7 +332,7 @@ entries:
     version: 1.2.88
   - apiVersion: v2
     appVersion: b12808
-    created: "2026-12-01T23:32:54.887827906Z"
+    created: "2026-12-01T23:44:22.747407541Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -346,7 +346,7 @@ entries:
     version: 1.2.87
   - apiVersion: v2
     appVersion: b12767
-    created: "2026-12-01T23:32:54.846225293Z"
+    created: "2026-12-01T23:44:22.705426217Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -360,7 +360,7 @@ entries:
     version: 1.2.86
   - apiVersion: v2
     appVersion: b12723
-    created: "2026-12-01T23:32:54.805576879Z"
+    created: "2026-12-01T23:44:22.662800103Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -374,7 +374,7 @@ entries:
     version: 1.2.85
   - apiVersion: v2
     appVersion: b12723
-    created: "2026-12-01T23:32:54.765685738Z"
+    created: "2026-12-01T23:44:22.634720005Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -388,7 +388,7 @@ entries:
     version: 1.2.84
   - apiVersion: v2
     appVersion: b12679
-    created: "2026-12-01T23:32:54.724666578Z"
+    created: "2026-12-01T23:44:22.581658247Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -402,7 +402,7 @@ entries:
     version: 1.2.83
   - apiVersion: v2
     appVersion: b12679
-    created: "2026-12-01T23:32:54.681779847Z"
+    created: "2026-12-01T23:44:22.537457946Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -416,7 +416,7 @@ entries:
     version: 1.2.82
   - apiVersion: v2
     appVersion: b12679
-    created: "2026-12-01T23:32:54.636818526Z"
+    created: "2026-12-01T23:44:22.494640164Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -430,7 +430,7 @@ entries:
     version: 1.2.81
   - apiVersion: v2
     appVersion: b12648
-    created: "2026-12-01T23:32:54.61401448Z"
+    created: "2026-12-01T23:44:22.470758505Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -444,7 +444,7 @@ entries:
     version: 1.2.80
   - apiVersion: v2
     appVersion: b12627
-    created: "2026-12-01T23:32:54.582398119Z"
+    created: "2026-12-01T23:44:22.425879493Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -458,7 +458,7 @@ entries:
     version: 1.2.79
   - apiVersion: v2
     appVersion: b12602
-    created: "2026-12-01T23:32:54.562011564Z"
+    created: "2026-12-01T23:44:22.402187592Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -472,7 +472,7 @@ entries:
     version: 1.2.78
   - apiVersion: v2
     appVersion: b12464
-    created: "2026-12-01T23:32:54.536778032Z"
+    created: "2026-12-01T23:44:22.3775684Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -486,7 +486,7 @@ entries:
     version: 1.2.77
   - apiVersion: v2
     appVersion: b12429
-    created: "2026-12-01T23:32:54.514728309Z"
+    created: "2026-12-01T23:44:22.35594411Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -500,7 +500,7 @@ entries:
     version: 1.2.76
   - apiVersion: v2
     appVersion: b12352
-    created: "2026-12-01T23:32:54.496555007Z"
+    created: "2026-12-01T23:44:22.332336557Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -514,7 +514,7 @@ entries:
     version: 1.2.75
   - apiVersion: v2
     appVersion: b12316
-    created: "2026-12-01T23:32:54.469639823Z"
+    created: "2026-12-01T23:44:22.308116123Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -528,7 +528,7 @@ entries:
     version: 1.2.74
   - apiVersion: v2
     appVersion: b12282
-    created: "2026-12-01T23:32:54.447765599Z"
+    created: "2026-12-01T23:44:22.286316463Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -542,7 +542,7 @@ entries:
     version: 1.2.73
   - apiVersion: v2
     appVersion: b12242
-    created: "2026-12-01T23:32:54.423896635Z"
+    created: "2026-12-01T23:44:22.261163576Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -556,7 +556,7 @@ entries:
     version: 1.2.72
   - apiVersion: v2
     appVersion: b12211
-    created: "2026-12-01T23:32:54.400020961Z"
+    created: "2026-12-01T23:44:22.238453768Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -570,7 +570,7 @@ entries:
     version: 1.2.71
   - apiVersion: v2
     appVersion: b12199
-    created: "2026-12-01T23:32:54.377889999Z"
+    created: "2026-12-01T23:44:22.212385089Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -584,7 +584,7 @@ entries:
     version: 1.2.70
   - apiVersion: v2
     appVersion: b12182
-    created: "2026-12-01T23:32:54.33117106Z"
+    created: "2026-12-01T23:44:22.163226386Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -598,7 +598,7 @@ entries:
     version: 1.2.69
   - apiVersion: v2
     appVersion: b12169
-    created: "2026-12-01T23:32:54.308672803Z"
+    created: "2026-12-01T23:44:22.142671998Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -612,7 +612,7 @@ entries:
     version: 1.2.68
   - apiVersion: v2
     appVersion: b12124
-    created: "2026-12-01T23:32:54.283653078Z"
+    created: "2026-12-01T23:44:22.118965183Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -626,7 +626,7 @@ entries:
     version: 1.2.67
   - apiVersion: v2
     appVersion: b12004
-    created: "2026-12-01T23:32:54.259998593Z"
+    created: "2026-12-01T23:44:22.093849092Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -640,7 +640,7 @@ entries:
     version: 1.2.66
   - apiVersion: v2
     appVersion: b11669
-    created: "2026-12-01T23:32:54.210965445Z"
+    created: "2026-12-01T23:44:22.056652868Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -654,7 +654,7 @@ entries:
     version: 1.2.53
   - apiVersion: v2
     appVersion: b11641
-    created: "2026-12-01T23:32:54.187766554Z"
+    created: "2026-12-01T23:44:22.032605817Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -668,7 +668,7 @@ entries:
     version: 1.2.52
   - apiVersion: v2
     appVersion: b11610
-    created: "2026-12-01T23:32:54.167290823Z"
+    created: "2026-12-01T23:44:22.007571919Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -682,7 +682,7 @@ entries:
     version: 1.2.51
   - apiVersion: v2
     appVersion: b11580
-    created: "2026-12-01T23:32:54.142738153Z"
+    created: "2026-12-01T23:44:21.979578854Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -696,7 +696,7 @@ entries:
     version: 1.2.50
   - apiVersion: v2
     appVersion: b11561
-    created: "2026-12-01T23:32:54.10012394Z"
+    created: "2026-12-01T23:44:21.936013772Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -710,7 +710,7 @@ entries:
     version: 1.2.49
   - apiVersion: v2
     appVersion: b11552
-    created: "2026-12-01T23:32:54.074740725Z"
+    created: "2026-12-01T23:44:21.911604128Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -724,7 +724,7 @@ entries:
     version: 1.2.48
   - apiVersion: v2
     appVersion: b11541
-    created: "2026-12-01T23:32:54.051849498Z"
+    created: "2026-12-01T23:44:21.888196047Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -738,7 +738,7 @@ entries:
     version: 1.2.47
   - apiVersion: v2
     appVersion: b11515
-    created: "2026-12-01T23:32:54.025870788Z"
+    created: "2026-12-01T23:44:21.864244309Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -752,7 +752,7 @@ entries:
     version: 1.2.46
   - apiVersion: v2
     appVersion: b11459
-    created: "2026-12-01T23:32:54.001476008Z"
+    created: "2026-12-01T23:44:21.839425902Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -766,7 +766,7 @@ entries:
     version: 1.2.45
   - apiVersion: v2
     appVersion: b11434
-    created: "2026-12-01T23:32:53.977396457Z"
+    created: "2026-12-01T23:44:21.81682089Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -780,7 +780,7 @@ entries:
     version: 1.2.44
   - apiVersion: v2
     appVersion: b11429
-    created: "2026-12-01T23:32:53.955661812Z"
+    created: "2026-12-01T23:44:21.791799419Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -794,7 +794,7 @@ entries:
     version: 1.2.43
   - apiVersion: v2
     appVersion: b11382
-    created: "2026-12-01T23:32:53.930522989Z"
+    created: "2026-12-01T23:44:21.765412896Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -808,7 +808,7 @@ entries:
     version: 1.2.42
   - apiVersion: v2
     appVersion: b11371
-    created: "2026-12-01T23:32:53.908420727Z"
+    created: "2026-12-01T23:44:21.741112212Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -822,7 +822,7 @@ entries:
     version: 1.2.41
   - apiVersion: v2
     appVersion: b11223
-    created: "2026-12-01T23:32:53.88331794Z"
+    created: "2026-12-01T23:44:21.715472959Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -836,7 +836,7 @@ entries:
     version: 1.2.40
   - apiVersion: v2
     appVersion: b11206
-    created: "2026-12-01T23:32:53.836699844Z"
+    created: "2026-12-01T23:44:21.667206351Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -850,7 +850,7 @@ entries:
     version: 1.2.39
   - apiVersion: v2
     appVersion: b11176
-    created: "2026-12-01T23:32:53.814789969Z"
+    created: "2026-12-01T23:44:21.644378004Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -864,7 +864,7 @@ entries:
     version: 1.2.38
   - apiVersion: v2
     appVersion: b11151
-    created: "2026-12-01T23:32:53.790852683Z"
+    created: "2026-12-01T23:44:21.61940097Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -878,7 +878,7 @@ entries:
     version: 1.2.37
   - apiVersion: v2
     appVersion: b11146
-    created: "2026-12-01T23:32:53.766955608Z"
+    created: "2026-12-01T23:44:21.596230512Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -892,7 +892,7 @@ entries:
     version: 1.2.36
   - apiVersion: v2
     appVersion: b11096
-    created: "2026-12-01T23:32:53.744864008Z"
+    created: "2026-12-01T23:44:21.570047015Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -906,7 +906,7 @@ entries:
     version: 1.2.35
   - apiVersion: v2
     appVersion: b11065
-    created: "2026-12-01T23:32:53.719697697Z"
+    created: "2026-12-01T23:44:21.545726551Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -920,7 +920,7 @@ entries:
     version: 1.2.34
   - apiVersion: v2
     appVersion: b11058
-    created: "2026-12-01T23:32:53.696520212Z"
+    created: "2026-12-01T23:44:21.520968081Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -934,7 +934,7 @@ entries:
     version: 1.2.33
   - apiVersion: v2
     appVersion: b11046
-    created: "2026-12-01T23:32:53.675582732Z"
+    created: "2026-12-01T23:44:21.499370682Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -948,7 +948,7 @@ entries:
     version: 1.2.32
   - apiVersion: v2
     appVersion: b11028
-    created: "2026-12-01T23:32:53.652740478Z"
+    created: "2026-12-01T23:44:21.477392434Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -962,7 +962,7 @@ entries:
     version: 1.2.31
   - apiVersion: v2
     appVersion: b11011
-    created: "2026-12-01T23:32:53.626902795Z"
+    created: "2026-12-01T23:44:21.456023714Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -976,7 +976,7 @@ entries:
     version: 1.2.30
   - apiVersion: v2
     appVersion: b10991
-    created: "2026-12-01T23:32:53.578021639Z"
+    created: "2026-12-01T23:44:21.408226082Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -990,7 +990,7 @@ entries:
     version: 1.2.29
   - apiVersion: v2
     appVersion: b10975
-    created: "2026-12-01T23:32:53.550859003Z"
+    created: "2026-12-01T23:44:21.385525812Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1004,7 +1004,7 @@ entries:
     version: 1.2.28
   - apiVersion: v2
     appVersion: b10969
-    created: "2026-12-01T23:32:53.524417573Z"
+    created: "2026-12-01T23:44:21.360827127Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1018,7 +1018,7 @@ entries:
     version: 1.2.27
   - apiVersion: v2
     appVersion: b10951
-    created: "2026-12-01T23:32:53.499535185Z"
+    created: "2026-12-01T23:44:21.338239137Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1032,7 +1032,7 @@ entries:
     version: 1.2.26
   - apiVersion: v2
     appVersion: b10920
-    created: "2026-12-01T23:32:53.47720061Z"
+    created: "2026-12-01T23:44:21.316660101Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1046,7 +1046,7 @@ entries:
     version: 1.2.25
   - apiVersion: v2
     appVersion: b10902
-    created: "2026-12-01T23:32:53.451525502Z"
+    created: "2026-12-01T23:44:21.2910344Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1060,7 +1060,7 @@ entries:
     version: 1.2.24
   - apiVersion: v2
     appVersion: b10884
-    created: "2026-12-01T23:32:53.427070853Z"
+    created: "2026-12-01T23:44:21.266934717Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1074,7 +1074,7 @@ entries:
     version: 1.2.23
   - apiVersion: v2
     appVersion: b10868
-    created: "2026-12-01T23:32:53.402747382Z"
+    created: "2026-12-01T23:44:21.243682881Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1088,7 +1088,7 @@ entries:
     version: 1.2.22
   - apiVersion: v2
     appVersion: b10853
-    created: "2026-12-01T23:32:53.380467658Z"
+    created: "2026-12-01T23:44:21.222387934Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1102,7 +1102,7 @@ entries:
     version: 1.2.21
   - apiVersion: v2
     appVersion: b10830
-    created: "2026-12-01T23:32:53.354862478Z"
+    created: "2026-12-01T23:44:21.19917149Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1116,7 +1116,7 @@ entries:
     version: 1.2.20
   - apiVersion: v2
     appVersion: b10820
-    created: "2026-12-01T23:32:53.309414393Z"
+    created: "2026-12-01T23:44:21.160397729Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1130,7 +1130,7 @@ entries:
     version: 1.2.19
   - apiVersion: v2
     appVersion: b10795
-    created: "2026-12-01T23:32:53.285265598Z"
+    created: "2026-12-01T23:44:21.137317553Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1144,7 +1144,7 @@ entries:
     version: 1.2.17
   - apiVersion: v2
     appVersion: b10775
-    created: "2026-12-01T23:32:53.263121779Z"
+    created: "2026-12-01T23:44:21.113013515Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1158,7 +1158,7 @@ entries:
     version: 1.2.16
   - apiVersion: v2
     appVersion: b10752
-    created: "2026-12-01T23:32:53.238503773Z"
+    created: "2026-12-01T23:44:21.091736186Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1172,7 +1172,7 @@ entries:
     version: 1.2.15
   - apiVersion: v2
     appVersion: b10731
-    created: "2026-12-01T23:32:53.214470899Z"
+    created: "2026-12-01T23:44:21.06767419Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1186,7 +1186,7 @@ entries:
     version: 1.2.14
   - apiVersion: v2
     appVersion: b10711
-    created: "2026-12-01T23:32:53.19341369Z"
+    created: "2026-12-01T23:44:21.044597272Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1200,7 +1200,7 @@ entries:
     version: 1.2.13
   - apiVersion: v2
     appVersion: b10689
-    created: "2026-12-01T23:32:53.169928731Z"
+    created: "2026-12-01T23:44:21.029675284Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1214,7 +1214,7 @@ entries:
     version: 1.2.12
   - apiVersion: v2
     appVersion: b10680
-    created: "2026-12-01T23:32:53.147516531Z"
+    created: "2026-12-01T23:44:21.006054846Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1228,7 +1228,7 @@ entries:
     version: 1.2.11
   - apiVersion: v2
     appVersion: b10666
-    created: "2026-12-01T23:32:53.123713567Z"
+    created: "2026-12-01T23:44:20.985077889Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1242,7 +1242,7 @@ entries:
     version: 1.2.10
   - apiVersion: v2
     appVersion: b10644
-    created: "2026-12-01T23:32:54.991243646Z"
+    created: "2026-12-01T23:44:22.859803933Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1256,7 +1256,7 @@ entries:
     version: 1.2.9
   - apiVersion: v2
     appVersion: b10630
-    created: "2026-12-01T23:32:54.595810481Z"
+    created: "2026-12-01T23:44:22.447023474Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1270,7 +1270,7 @@ entries:
     version: 1.2.8
   - apiVersion: v2
     appVersion: b10615
-    created: "2026-12-01T23:32:54.353313836Z"
+    created: "2026-12-01T23:44:22.187229259Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1284,7 +1284,7 @@ entries:
     version: 1.2.7
   - apiVersion: v2
     appVersion: b10603
-    created: "2026-12-01T23:32:54.235049161Z"
+    created: "2026-12-01T23:44:22.078251568Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1298,7 +1298,7 @@ entries:
     version: 1.2.6
   - apiVersion: v2
     appVersion: b10588
-    created: "2026-12-01T23:32:54.12127993Z"
+    created: "2026-12-01T23:44:21.955826031Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1312,7 +1312,7 @@ entries:
     version: 1.2.5
   - apiVersion: v2
     appVersion: b10573
-    created: "2026-12-01T23:32:53.859727232Z"
+    created: "2026-12-01T23:44:21.691719883Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1326,7 +1326,7 @@ entries:
     version: 1.2.4
   - apiVersion: v2
     appVersion: b10548
-    created: "2026-12-01T23:32:53.603791066Z"
+    created: "2026-12-01T23:44:21.431599322Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1340,7 +1340,7 @@ entries:
     version: 1.2.3
   - apiVersion: v2
     appVersion: b10524
-    created: "2026-12-01T23:32:53.33061564Z"
+    created: "2026-12-01T23:44:21.177477635Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1354,7 +1354,7 @@ entries:
     version: 1.2.2
   - apiVersion: v2
     appVersion: b10438
-    created: "2026-12-01T23:32:53.102898071Z"
+    created: "2026-12-01T23:44:20.962161177Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1368,7 +1368,7 @@ entries:
     version: 1.2.1
   - apiVersion: v2
     appVersion: b10380
-    created: "2026-12-01T23:32:53.078951367Z"
+    created: "2026-12-01T23:44:20.939115198Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1382,7 +1382,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: b10380
-    created: "2026-12-01T23:32:52.910685253Z"
+    created: "2026-12-01T23:44:20.757194582Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1396,7 +1396,7 @@ entries:
     version: 1.1.11
   - apiVersion: v2
     appVersion: b10335
-    created: "2026-12-01T23:32:52.891492934Z"
+    created: "2026-12-01T23:44:20.735961567Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1410,7 +1410,7 @@ entries:
     version: 1.1.10
   - apiVersion: v2
     appVersion: b10331
-    created: "2026-12-01T23:32:53.057496797Z"
+    created: "2026-12-01T23:44:20.917769395Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1424,7 +1424,7 @@ entries:
     version: 1.1.9
   - apiVersion: v2
     appVersion: b10223
-    created: "2026-12-01T23:32:53.032789123Z"
+    created: "2026-12-01T23:44:20.893664339Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1438,7 +1438,7 @@ entries:
     version: 1.1.8
   - apiVersion: v2
     appVersion: b10200
-    created: "2026-12-01T23:32:53.0125204Z"
+    created: "2026-12-01T23:44:20.869929554Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1452,7 +1452,7 @@ entries:
     version: 1.1.7
   - apiVersion: v2
     appVersion: b9976
-    created: "2026-12-01T23:32:52.994845416Z"
+    created: "2026-12-01T23:44:20.848967912Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1466,7 +1466,7 @@ entries:
     version: 1.1.5
   - apiVersion: v2
     appVersion: b9967
-    created: "2026-12-01T23:32:52.973715019Z"
+    created: "2026-12-01T23:44:20.825083759Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1480,7 +1480,7 @@ entries:
     version: 1.1.4
   - apiVersion: v2
     appVersion: b9894
-    created: "2026-12-01T23:32:52.949916099Z"
+    created: "2026-12-01T23:44:20.800237963Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1494,7 +1494,7 @@ entries:
     version: 1.1.3
   - apiVersion: v2
     appVersion: b9870
-    created: "2026-12-01T23:32:52.926517289Z"
+    created: "2026-12-01T23:44:20.779622415Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1508,7 +1508,7 @@ entries:
     version: 1.1.2
   - apiVersion: v2
     appVersion: b9776
-    created: "2026-12-01T23:32:52.869736766Z"
+    created: "2026-12-01T23:44:20.713030225Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1522,7 +1522,7 @@ entries:
     version: 1.1.1
   - apiVersion: v2
     appVersion: b9744
-    created: "2026-12-01T23:32:52.846603509Z"
+    created: "2026-12-01T23:44:20.691361449Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1536,7 +1536,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: b9744
-    created: "2026-12-01T23:32:52.641000512Z"
+    created: "2026-12-01T23:44:20.488222079Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1550,7 +1550,7 @@ entries:
     version: 1.0.15
   - apiVersion: v2
     appVersion: b9570
-    created: "2026-12-01T23:32:52.619722383Z"
+    created: "2026-12-01T23:44:20.46580911Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1564,7 +1564,7 @@ entries:
     version: 1.0.14
   - apiVersion: v2
     appVersion: b9538
-    created: "2026-12-01T23:32:52.597037973Z"
+    created: "2026-12-01T23:44:20.442288224Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1578,7 +1578,7 @@ entries:
     version: 1.0.12
   - apiVersion: v2
     appVersion: b9294
-    created: "2026-12-01T23:32:52.575038707Z"
+    created: "2026-12-01T23:44:20.421300392Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1592,7 +1592,7 @@ entries:
     version: 1.0.11
   - apiVersion: v2
     appVersion: b9246
-    created: "2026-12-01T23:32:52.55225337Z"
+    created: "2026-12-01T23:44:20.398312039Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1606,7 +1606,7 @@ entries:
     version: 1.0.10
   - apiVersion: v2
     appVersion: b9191
-    created: "2026-12-01T23:32:52.822751057Z"
+    created: "2026-12-01T23:44:20.668598526Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1620,7 +1620,7 @@ entries:
     version: 1.0.9
   - apiVersion: v2
     appVersion: b9093
-    created: "2026-12-01T23:32:52.802142335Z"
+    created: "2026-12-01T23:44:20.644548461Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1634,7 +1634,7 @@ entries:
     version: 1.0.8
   - apiVersion: v2
     appVersion: b9010
-    created: "2026-12-01T23:32:52.778822014Z"
+    created: "2026-12-01T23:44:20.624036459Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1648,7 +1648,7 @@ entries:
     version: 1.0.7
   - apiVersion: v2
     appVersion: b8935
-    created: "2026-12-01T23:32:52.75734772Z"
+    created: "2026-12-01T23:44:20.60069085Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1662,7 +1662,7 @@ entries:
     version: 1.0.6
   - apiVersion: v2
     appVersion: b8851
-    created: "2026-12-01T23:32:52.734773929Z"
+    created: "2026-12-01T23:44:20.577422319Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1676,7 +1676,7 @@ entries:
     version: 1.0.5
   - apiVersion: v2
     appVersion: b8808
-    created: "2026-12-01T23:32:52.711782402Z"
+    created: "2026-12-01T23:44:20.556488813Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1690,7 +1690,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: b8757
-    created: "2026-12-01T23:32:52.690485751Z"
+    created: "2026-12-01T23:44:20.532724223Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1704,7 +1704,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: b8757
-    created: "2026-12-01T23:32:52.66506304Z"
+    created: "2026-12-01T23:44:20.512000151Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1718,7 +1718,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: b8757
-    created: "2026-12-01T23:32:52.530602782Z"
+    created: "2026-12-01T23:44:20.376717017Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1732,7 +1732,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: b8757
-    created: "2026-12-01T23:32:52.508004186Z"
+    created: "2026-12-01T23:44:20.352315698Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1747,7 +1747,7 @@ entries:
   mcp-context-forge:
   - apiVersion: v2
     appVersion: v1.0.0-RC-3
-    created: "2026-12-01T23:32:55.169733478Z"
+    created: "2026-12-01T23:44:23.036395102Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1769,7 +1769,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 1.0.0-RC-3
-    created: "2026-12-01T23:32:55.149202985Z"
+    created: "2026-12-01T23:44:23.011503843Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1791,7 +1791,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 1.0.0-RC-3
-    created: "2026-12-01T23:32:55.126022431Z"
+    created: "2026-12-01T23:44:22.98967056Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1813,7 +1813,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 1.0.0-RC-3
-    created: "2026-12-01T23:32:55.102024765Z"
+    created: "2026-12-01T23:44:22.970878401Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1836,13 +1836,13 @@ entries:
   opencode:
   - apiVersion: v2
     appVersion: 2.4.2
-    created: "2026-12-01T23:32:56.290221151Z"
+    created: "2026-12-01T23:44:24.137451616Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
       version: 32.9.0
     description: A web-based instance of OpenCode AI coding agent with Podman support
-    digest: ce6765933a97a3b933be8332a8ef040f106fd02d2655489d99f08d0d49dd157b
+    digest: d722bab68129037ac04b556f0f547c86e590054efd0927a6d823508f6bbd44ba
     name: opencode
     type: application
     urls:
@@ -1850,7 +1850,7 @@ entries:
     version: 2.3.0
   - apiVersion: v2
     appVersion: 2.3.2
-    created: "2026-12-01T23:32:56.04144235Z"
+    created: "2026-12-01T23:44:23.876570279Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1864,7 +1864,7 @@ entries:
     version: 2.2.11
   - apiVersion: v2
     appVersion: 2.3.2
-    created: "2026-12-01T23:32:55.998294415Z"
+    created: "2026-12-01T23:44:23.830121096Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1878,7 +1878,7 @@ entries:
     version: 2.2.10
   - apiVersion: v2
     appVersion: 2.3.2
-    created: "2026-12-01T23:32:56.246231967Z"
+    created: "2026-12-01T23:44:24.093237573Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1892,7 +1892,7 @@ entries:
     version: 2.2.9
   - apiVersion: v2
     appVersion: 2.3.2
-    created: "2026-12-01T23:32:56.203334062Z"
+    created: "2026-12-01T23:44:24.049459414Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1906,7 +1906,7 @@ entries:
     version: 2.2.8
   - apiVersion: v2
     appVersion: 2.3.0
-    created: "2026-12-01T23:32:56.179600069Z"
+    created: "2026-12-01T23:44:24.024611716Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1920,7 +1920,7 @@ entries:
     version: 2.2.7
   - apiVersion: v2
     appVersion: 2.2.7
-    created: "2026-12-01T23:32:56.158096431Z"
+    created: "2026-12-01T23:44:23.999790814Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1934,7 +1934,7 @@ entries:
     version: 2.2.6
   - apiVersion: v2
     appVersion: 2.2.7
-    created: "2026-12-01T23:32:56.135603156Z"
+    created: "2026-12-01T23:44:23.976526558Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1948,7 +1948,7 @@ entries:
     version: 2.2.5
   - apiVersion: v2
     appVersion: 2.2.7
-    created: "2026-12-01T23:32:56.110813241Z"
+    created: "2026-12-01T23:44:23.951720585Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1962,7 +1962,7 @@ entries:
     version: 2.2.4
   - apiVersion: v2
     appVersion: 2.2.7
-    created: "2026-12-01T23:32:56.089233015Z"
+    created: "2026-12-01T23:44:23.92418788Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1976,7 +1976,7 @@ entries:
     version: 2.2.3
   - apiVersion: v2
     appVersion: 2.2.7
-    created: "2026-12-01T23:32:56.065880647Z"
+    created: "2026-12-01T23:44:23.90051637Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -1990,7 +1990,7 @@ entries:
     version: 2.2.2
   - apiVersion: v2
     appVersion: 2.2.7
-    created: "2026-12-01T23:32:55.955295466Z"
+    created: "2026-12-01T23:44:23.790355102Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2004,7 +2004,7 @@ entries:
     version: 2.2.1
   - apiVersion: v2
     appVersion: 2.2.6
-    created: "2026-12-01T23:32:55.930730192Z"
+    created: "2026-12-01T23:44:23.76598434Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2018,7 +2018,7 @@ entries:
     version: 2.2.0
   - apiVersion: v2
     appVersion: 2.2.6
-    created: "2026-12-01T23:32:55.909065768Z"
+    created: "2026-12-01T23:44:23.748395202Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2033,7 +2033,7 @@ entries:
     version: 2.0.0
   - apiVersion: v2
     appVersion: 2.2.6
-    created: "2026-12-01T23:32:55.88354519Z"
+    created: "2026-12-01T23:44:23.724500887Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2048,7 +2048,7 @@ entries:
     version: 1.1.9
   - apiVersion: v2
     appVersion: 1.19.3
-    created: "2026-12-01T23:32:55.859791814Z"
+    created: "2026-12-01T23:44:23.700525346Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2063,7 +2063,7 @@ entries:
     version: 1.1.8
   - apiVersion: v2
     appVersion: 1.18.31
-    created: "2026-12-01T23:32:55.835498221Z"
+    created: "2026-12-01T23:44:23.684834773Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2078,7 +2078,7 @@ entries:
     version: 1.1.4
   - apiVersion: v2
     appVersion: 1.18.31
-    created: "2026-12-01T23:32:55.813346732Z"
+    created: "2026-12-01T23:44:23.665987233Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2093,7 +2093,7 @@ entries:
     version: 1.1.3
   - apiVersion: v2
     appVersion: 1.18.31
-    created: "2026-12-01T23:32:55.789020465Z"
+    created: "2026-12-01T23:44:23.639117657Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2108,7 +2108,7 @@ entries:
     version: 1.1.2
   - apiVersion: v2
     appVersion: 1.18.30
-    created: "2026-12-01T23:32:55.766388469Z"
+    created: "2026-12-01T23:44:23.611609439Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2123,7 +2123,7 @@ entries:
     version: 1.1.1
   - apiVersion: v2
     appVersion: 1.18.30
-    created: "2026-12-01T23:32:55.741401713Z"
+    created: "2026-12-01T23:44:23.585813554Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2138,7 +2138,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: 2.0.0
-    created: "2026-12-01T23:32:55.558175576Z"
+    created: "2026-12-01T23:44:23.395588597Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2153,7 +2153,7 @@ entries:
     version: 1.0.23
   - apiVersion: v2
     appVersion: 1.18.30
-    created: "2026-12-01T23:32:55.533775714Z"
+    created: "2026-12-01T23:44:23.371465597Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2168,7 +2168,7 @@ entries:
     version: 1.0.22
   - apiVersion: v2
     appVersion: 1.18.29
-    created: "2026-12-01T23:32:55.512883509Z"
+    created: "2026-12-01T23:44:23.348671081Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2183,7 +2183,7 @@ entries:
     version: 1.0.21
   - apiVersion: v2
     appVersion: 1.18.28
-    created: "2026-12-01T23:32:55.48998279Z"
+    created: "2026-12-01T23:44:23.33396785Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2198,7 +2198,7 @@ entries:
     version: 1.0.20
   - apiVersion: v2
     appVersion: 1.18.27
-    created: "2026-12-01T23:32:55.447501362Z"
+    created: "2026-12-01T23:44:23.295311441Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2213,7 +2213,7 @@ entries:
     version: 1.0.19
   - apiVersion: v2
     appVersion: 1.18.26
-    created: "2026-12-01T23:32:55.42456764Z"
+    created: "2026-12-01T23:44:23.273873553Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2228,7 +2228,7 @@ entries:
     version: 1.0.18
   - apiVersion: v2
     appVersion: 1.18.25
-    created: "2026-12-01T23:32:55.403841481Z"
+    created: "2026-12-01T23:44:23.259842438Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2243,7 +2243,7 @@ entries:
     version: 1.0.17
   - apiVersion: v2
     appVersion: 1.18.24
-    created: "2026-12-01T23:32:55.379301529Z"
+    created: "2026-12-01T23:44:23.236165613Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2258,7 +2258,7 @@ entries:
     version: 1.0.16
   - apiVersion: v2
     appVersion: 1.18.23
-    created: "2026-12-01T23:32:55.355622833Z"
+    created: "2026-12-01T23:44:23.214170355Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2273,7 +2273,7 @@ entries:
     version: 1.0.15
   - apiVersion: v2
     appVersion: 1.18.21
-    created: "2026-12-01T23:32:55.334555378Z"
+    created: "2026-12-01T23:44:23.195938559Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2288,7 +2288,7 @@ entries:
     version: 1.0.14
   - apiVersion: v2
     appVersion: 1.18.20
-    created: "2026-12-01T23:32:55.31098135Z"
+    created: "2026-12-01T23:44:23.178704824Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2303,7 +2303,7 @@ entries:
     version: 1.0.13
   - apiVersion: v2
     appVersion: 1.18.19
-    created: "2026-12-01T23:32:55.28935227Z"
+    created: "2026-12-01T23:44:23.155246374Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2318,7 +2318,7 @@ entries:
     version: 1.0.12
   - apiVersion: v2
     appVersion: 1.18.18
-    created: "2026-12-01T23:32:55.265450095Z"
+    created: "2026-12-01T23:44:23.130611728Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2333,7 +2333,7 @@ entries:
     version: 1.0.11
   - apiVersion: v2
     appVersion: 1.18.15
-    created: "2026-12-01T23:32:55.241549254Z"
+    created: "2026-12-01T23:44:23.107947467Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2348,7 +2348,7 @@ entries:
     version: 1.0.10
   - apiVersion: v2
     appVersion: 1.18.11
-    created: "2026-12-01T23:32:55.717996708Z"
+    created: "2026-12-01T23:44:23.562519281Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2363,7 +2363,7 @@ entries:
     version: 1.0.9
   - apiVersion: v2
     appVersion: 1.18.10
-    created: "2026-12-01T23:32:55.693403704Z"
+    created: "2026-12-01T23:44:23.539710019Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2378,7 +2378,7 @@ entries:
     version: 1.0.8
   - apiVersion: v2
     appVersion: 1.18.5
-    created: "2026-12-01T23:32:55.672369571Z"
+    created: "2026-12-01T23:44:23.513489947Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2393,7 +2393,7 @@ entries:
     version: 1.0.7
   - apiVersion: v2
     appVersion: 1.18.3
-    created: "2026-12-01T23:32:55.647981713Z"
+    created: "2026-12-01T23:44:23.489486786Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2408,7 +2408,7 @@ entries:
     version: 1.0.6
   - apiVersion: v2
     appVersion: 1.17.18
-    created: "2026-12-01T23:32:55.624947093Z"
+    created: "2026-12-01T23:44:23.467520615Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2423,7 +2423,7 @@ entries:
     version: 1.0.5
   - apiVersion: v2
     appVersion: 1.17.14
-    created: "2026-12-01T23:32:55.60355852Z"
+    created: "2026-12-01T23:44:23.442705388Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2438,7 +2438,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: 1.17.14
-    created: "2026-12-01T23:32:55.579313757Z"
+    created: "2026-12-01T23:44:23.420139599Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2453,7 +2453,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: 1.17.13
-    created: "2026-12-01T23:32:55.470487996Z"
+    created: "2026-12-01T23:44:23.317498814Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2468,7 +2468,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 1.17.11
-    created: "2026-12-01T23:32:55.218102854Z"
+    created: "2026-12-01T23:44:23.082914047Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2483,7 +2483,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 1.17.9
-    created: "2026-12-01T23:32:55.193853733Z"
+    created: "2026-12-01T23:44:23.058211505Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2499,7 +2499,7 @@ entries:
   opencode-web:
   - apiVersion: v2
     appVersion: v1.17.8
-    created: "2026-12-01T23:32:56.313621194Z"
+    created: "2026-12-01T23:44:24.162718672Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2521,10 +2521,10 @@ entries:
       catalog.rancher.io/release-name: rancher-pushprox
     apiVersion: v2
     appVersion: v0.1.11
-    created: "2026-12-01T23:32:56.322991826Z"
+    created: "2026-12-01T23:44:24.171857643Z"
     description: Sets up a deployment of the PushProx proxy and a DaemonSet of PushProx
       clients.
-    digest: 1b1b62f020bb186c5e77e3543e62adffd83b381e950e7bc80535b901d5e914c5
+    digest: 32160abe26aacdddd8a2803b79c30bfdf5e367bc1ee4f79aff1d2ee76c24b78f
     kubeVersion: '>=1.26.0-0'
     name: rancher-pushprox
     type: application
@@ -2539,7 +2539,7 @@ entries:
       catalog.rancher.io/release-name: rancher-pushprox
     apiVersion: v2
     appVersion: v0.1.11
-    created: "2026-12-01T23:32:56.32067467Z"
+    created: "2026-12-01T23:44:24.16951957Z"
     description: Sets up a deployment of the PushProx proxy and a DaemonSet of PushProx
       clients.
     digest: 836f30801425df7639eb2962632dcba3d6511374be708d1be7c63fc1322a7632
@@ -2557,7 +2557,7 @@ entries:
       catalog.rancher.io/release-name: rancher-pushprox
     apiVersion: v2
     appVersion: v0.1.10
-    created: "2026-12-01T23:32:56.318338461Z"
+    created: "2026-12-01T23:44:24.167091615Z"
     description: Sets up a deployment of the PushProx proxy and a DaemonSet of PushProx
       clients.
     digest: 3f8f0a63477bfca5258f98801ab435e25157e7d6197dd8fab39b41d2def915fe
@@ -2575,7 +2575,7 @@ entries:
       catalog.rancher.io/release-name: rancher-pushprox
     apiVersion: v2
     appVersion: v0.1.9
-    created: "2026-12-01T23:32:56.325261128Z"
+    created: "2026-12-01T23:44:24.174159725Z"
     description: Sets up a deployment of the PushProx proxy and a DaemonSet of PushProx
       clients.
     digest: 472794f7149a58d8f8afe9fadcc518783b8b203deb4d3f5e11618b5f058592ee
@@ -2593,7 +2593,7 @@ entries:
       catalog.rancher.io/release-name: rancher-pushprox
     apiVersion: v1
     appVersion: v0.1.5-rancher2
-    created: "2026-12-01T23:32:56.316114625Z"
+    created: "2026-12-01T23:44:24.16486036Z"
     description: Sets up a deployment of the PushProx proxy and a DaemonSet of PushProx
       clients.
     digest: 3e6ec96cb53973d854c3b3218fd75b55a84d4ee51185f673ddd9a8c368902ddd
@@ -2606,7 +2606,7 @@ entries:
   stalwart:
   - apiVersion: v2
     appVersion: 1.2.2
-    created: "2026-12-01T23:32:57.482679253Z"
+    created: "2026-12-01T23:44:25.298639113Z"
     dependencies:
     - condition: nats.enabled
       name: nats
@@ -2614,7 +2614,7 @@ entries:
       version: 2.15.3
     description: Helm Chart for Stalwart Mail Server - Secure & Modern All-in-One
       Mail Server (IMAP, JMAP, SMTP)
-    digest: 981535c7d311d0c85c820e10fb7bef870f76ad072a5b261e7642118dba80e76d
+    digest: 30afc87351a132d311c5ab2dd83526209752b6ec664109a7d15d7d3325678d60
     icon: https://stalw.art/img/apple-touch-icon.png
     maintainers:
     - name: WrenIX
@@ -2626,7 +2626,7 @@ entries:
     version: 2.4.0
   - apiVersion: v2
     appVersion: 1.2.2
-    created: "2026-12-01T23:32:57.474734431Z"
+    created: "2026-12-01T23:44:25.284011294Z"
     dependencies:
     - condition: nats.enabled
       name: nats
@@ -2646,7 +2646,7 @@ entries:
     version: 2.3.0
   - apiVersion: v2
     appVersion: 1.2.2
-    created: "2026-12-01T23:32:57.466707625Z"
+    created: "2026-12-01T23:44:25.274225915Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2660,7 +2660,7 @@ entries:
     version: 1.1.8
   - apiVersion: v2
     appVersion: 1.2.2
-    created: "2026-12-01T23:32:57.423458714Z"
+    created: "2026-12-01T23:44:25.24411632Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2674,7 +2674,7 @@ entries:
     version: 1.1.7
   - apiVersion: v2
     appVersion: 1.2.1
-    created: "2026-12-01T23:32:57.376540534Z"
+    created: "2026-12-01T23:44:25.218254327Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2688,7 +2688,7 @@ entries:
     version: 1.1.6
   - apiVersion: v2
     appVersion: 1.2.1
-    created: "2026-12-01T23:32:57.330257244Z"
+    created: "2026-12-01T23:44:25.173838112Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2702,7 +2702,7 @@ entries:
     version: 1.1.5
   - apiVersion: v2
     appVersion: 1.2.1
-    created: "2026-12-01T23:32:57.282367548Z"
+    created: "2026-12-01T23:44:25.128675578Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2716,7 +2716,7 @@ entries:
     version: 1.1.4
   - apiVersion: v2
     appVersion: 1.2.1
-    created: "2026-12-01T23:32:57.238980749Z"
+    created: "2026-12-01T23:44:25.083916757Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2730,7 +2730,7 @@ entries:
     version: 1.1.3
   - apiVersion: v2
     appVersion: 1.2.0
-    created: "2026-12-01T23:32:57.197347351Z"
+    created: "2026-12-01T23:44:25.037980625Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2744,7 +2744,7 @@ entries:
     version: 1.1.2
   - apiVersion: v2
     appVersion: 1.2.0
-    created: "2026-12-01T23:32:57.151795215Z"
+    created: "2026-12-01T23:44:24.9903193Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2758,7 +2758,7 @@ entries:
     version: 1.1.1
   - apiVersion: v2
     appVersion: 1.2.0
-    created: "2026-12-01T23:32:57.10788864Z"
+    created: "2026-12-01T23:44:24.943168192Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2772,7 +2772,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: 1.1.1
-    created: "2026-12-01T23:32:57.082406914Z"
+    created: "2026-12-01T23:44:24.916905407Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2786,7 +2786,7 @@ entries:
     version: 1.0.0
   - apiVersion: v2
     appVersion: 1.1.1
-    created: "2026-12-01T23:32:56.896866633Z"
+    created: "2026-12-01T23:44:24.740582123Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2800,7 +2800,7 @@ entries:
     version: 0.2.11
   - apiVersion: v2
     appVersion: 1.1.0
-    created: "2026-12-01T23:32:56.871778012Z"
+    created: "2026-12-01T23:44:24.713743337Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2814,7 +2814,7 @@ entries:
     version: 0.2.10
   - apiVersion: v2
     appVersion: 1.0.3
-    created: "2026-12-01T23:32:57.055131444Z"
+    created: "2026-12-01T23:44:24.890997601Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2828,7 +2828,7 @@ entries:
     version: 0.2.9
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T23:32:57.031018287Z"
+    created: "2026-12-01T23:44:24.865625817Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2842,7 +2842,7 @@ entries:
     version: 0.2.8
   - apiVersion: v2
     appVersion: 0.16.26
-    created: "2026-12-01T23:32:57.005891411Z"
+    created: "2026-12-01T23:44:24.840214624Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2856,7 +2856,7 @@ entries:
     version: 0.2.5
   - apiVersion: v2
     appVersion: 0.16.25
-    created: "2026-12-01T23:32:56.978381876Z"
+    created: "2026-12-01T23:44:24.816805148Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2870,7 +2870,7 @@ entries:
     version: 0.2.4
   - apiVersion: v2
     appVersion: 0.16.24
-    created: "2026-12-01T23:32:56.954458887Z"
+    created: "2026-12-01T23:44:24.790911422Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2884,7 +2884,7 @@ entries:
     version: 0.2.3
   - apiVersion: v2
     appVersion: 0.16.24
-    created: "2026-12-01T23:32:56.927415602Z"
+    created: "2026-12-01T23:44:24.764373539Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2898,7 +2898,7 @@ entries:
     version: 0.2.2
   - apiVersion: v2
     appVersion: 0.16.23
-    created: "2026-12-01T23:32:56.844392438Z"
+    created: "2026-12-01T23:44:24.687350026Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2912,7 +2912,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 0.16.22
-    created: "2026-12-01T23:32:56.817987711Z"
+    created: "2026-12-01T23:44:24.661837758Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2926,7 +2926,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 0.16.22
-    created: "2026-12-01T23:32:56.583114503Z"
+    created: "2026-12-01T23:44:24.431899829Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2940,7 +2940,7 @@ entries:
     version: 0.1.17
   - apiVersion: v2
     appVersion: 0.16.21
-    created: "2026-12-01T23:32:56.556613889Z"
+    created: "2026-12-01T23:44:24.405380261Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2954,7 +2954,7 @@ entries:
     version: 0.1.16
   - apiVersion: v2
     appVersion: 0.16.20
-    created: "2026-12-01T23:32:56.524760634Z"
+    created: "2026-12-01T23:44:24.381406251Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2968,7 +2968,7 @@ entries:
     version: 0.1.15
   - apiVersion: v2
     appVersion: 0.16.19
-    created: "2026-12-01T23:32:56.498862908Z"
+    created: "2026-12-01T23:44:24.355459377Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2982,7 +2982,7 @@ entries:
     version: 0.1.14
   - apiVersion: v2
     appVersion: 0.16.18
-    created: "2026-12-01T23:32:56.47397808Z"
+    created: "2026-12-01T23:44:24.329878799Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -2996,7 +2996,7 @@ entries:
     version: 0.1.13
   - apiVersion: v2
     appVersion: 0.16.17
-    created: "2026-12-01T23:32:56.448855996Z"
+    created: "2026-12-01T23:44:24.305107432Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3010,7 +3010,7 @@ entries:
     version: 0.1.12
   - apiVersion: v2
     appVersion: 0.16.16
-    created: "2026-12-01T23:32:56.425731933Z"
+    created: "2026-12-01T23:44:24.278563492Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3024,7 +3024,7 @@ entries:
     version: 0.1.11
   - apiVersion: v2
     appVersion: 0.16.16
-    created: "2026-12-01T23:32:56.400197352Z"
+    created: "2026-12-01T23:44:24.252558633Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3038,7 +3038,7 @@ entries:
     version: 0.1.10
   - apiVersion: v2
     appVersion: 0.16.15
-    created: "2026-12-01T23:32:56.790243971Z"
+    created: "2026-12-01T23:44:24.63654023Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3052,7 +3052,7 @@ entries:
     version: 0.1.9
   - apiVersion: v2
     appVersion: 0.16.15
-    created: "2026-12-01T23:32:56.766077472Z"
+    created: "2026-12-01T23:44:24.609512244Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3066,7 +3066,7 @@ entries:
     version: 0.1.8
   - apiVersion: v2
     appVersion: 0.16.13
-    created: "2026-12-01T23:32:56.737789264Z"
+    created: "2026-12-01T23:44:24.583967855Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3080,7 +3080,7 @@ entries:
     version: 0.1.7
   - apiVersion: v2
     appVersion: 0.16.13
-    created: "2026-12-01T23:32:56.713691852Z"
+    created: "2026-12-01T23:44:24.558172531Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3094,7 +3094,7 @@ entries:
     version: 0.1.6
   - apiVersion: v2
     appVersion: 0.16.12
-    created: "2026-12-01T23:32:56.68919372Z"
+    created: "2026-12-01T23:44:24.530677587Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3108,7 +3108,7 @@ entries:
     version: 0.1.5
   - apiVersion: v2
     appVersion: 0.16.11
-    created: "2026-12-01T23:32:56.662812022Z"
+    created: "2026-12-01T23:44:24.507777441Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3122,7 +3122,7 @@ entries:
     version: 0.1.4
   - apiVersion: v2
     appVersion: 0.16.8
-    created: "2026-12-01T23:32:56.635807089Z"
+    created: "2026-12-01T23:44:24.484123898Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3136,7 +3136,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 0.16.7
-    created: "2026-12-01T23:32:56.611199763Z"
+    created: "2026-12-01T23:44:24.45718329Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3150,7 +3150,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 0.16.6
-    created: "2026-12-01T23:32:56.375097969Z"
+    created: "2026-12-01T23:44:24.226220681Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3164,7 +3164,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 0.16.5
-    created: "2026-12-01T23:32:56.351478621Z"
+    created: "2026-12-01T23:44:24.201522581Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3179,14 +3179,14 @@ entries:
   wakapi:
   - apiVersion: v2
     appVersion: 2.18.2
-    created: "2026-12-01T23:32:57.60464046Z"
+    created: "2026-12-01T23:44:25.434155467Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
       version: 32.9.0
     description: A minimalist, self-hosted WakaTime-compatible backend for coding
       statistics
-    digest: d12f42e5a5abe62d5b6da6b0775eff31d8571141e058fb118c04348e92264826
+    digest: 3934964e51ec97d52d5999312a92c23c3aeb74596565e2eb443db0fdbd6c375f
     name: wakapi
     type: application
     urls:
@@ -3194,7 +3194,7 @@ entries:
     version: 0.1.11
   - apiVersion: v2
     appVersion: 2.18.2
-    created: "2026-12-01T23:32:57.5743848Z"
+    created: "2026-12-01T23:44:25.385490856Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3209,7 +3209,7 @@ entries:
     version: 0.1.10
   - apiVersion: v2
     appVersion: 2.18.2
-    created: "2026-12-01T23:32:57.798336321Z"
+    created: "2026-12-01T23:44:25.641243538Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3224,7 +3224,7 @@ entries:
     version: 0.1.9
   - apiVersion: v2
     appVersion: 2.18.2
-    created: "2026-12-01T23:32:57.754327097Z"
+    created: "2026-12-01T23:44:25.597137777Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3239,7 +3239,7 @@ entries:
     version: 0.1.8
   - apiVersion: v2
     appVersion: 2.18.1
-    created: "2026-12-01T23:32:57.730518464Z"
+    created: "2026-12-01T23:44:25.57354599Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3254,7 +3254,7 @@ entries:
     version: 0.1.7
   - apiVersion: v2
     appVersion: 2.18.0
-    created: "2026-12-01T23:32:57.706472214Z"
+    created: "2026-12-01T23:44:25.548754882Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3269,7 +3269,7 @@ entries:
     version: 0.1.6
   - apiVersion: v2
     appVersion: 2.17.6
-    created: "2026-12-01T23:32:57.685064118Z"
+    created: "2026-12-01T23:44:25.525481825Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3284,7 +3284,7 @@ entries:
     version: 0.1.5
   - apiVersion: v2
     appVersion: 2.17.5
-    created: "2026-12-01T23:32:57.660859238Z"
+    created: "2026-12-01T23:44:25.498850137Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3299,7 +3299,7 @@ entries:
     version: 0.1.4
   - apiVersion: v2
     appVersion: 2.17.4
-    created: "2026-12-01T23:32:57.639242589Z"
+    created: "2026-12-01T23:44:25.476775987Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3314,7 +3314,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 2.17.3
-    created: "2026-12-01T23:32:57.619408136Z"
+    created: "2026-12-01T23:44:25.455262845Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3329,7 +3329,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 2.16.1
-    created: "2026-12-01T23:32:57.521182732Z"
+    created: "2026-12-01T23:44:25.343178847Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3344,7 +3344,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 2.16.1
-    created: "2026-12-01T23:32:57.499352088Z"
+    created: "2026-12-01T23:44:25.321397493Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3360,13 +3360,13 @@ entries:
   zfs-exporter:
   - apiVersion: v2
     appVersion: 2.5.2
-    created: "2026-12-01T23:32:58.047503228Z"
+    created: "2026-12-01T23:44:25.893313359Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
       version: 32.9.0
     description: A Helm chart for zfs_exporter based on trueforge common library
-    digest: a5b193a7bfa879de14fa9716b131560e8cd115c6921ab842c833e3c04b42d764
+    digest: d8cb3524aa8f18739de4077f717023218dd067f2438109831dc3e972cd2371cc
     name: zfs-exporter
     type: application
     urls:
@@ -3374,7 +3374,7 @@ entries:
     version: 1.0.7
   - apiVersion: v2
     appVersion: 2.5.2
-    created: "2026-12-01T23:32:58.006740179Z"
+    created: "2026-12-01T23:44:25.849750688Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3388,7 +3388,7 @@ entries:
     version: 1.0.6
   - apiVersion: v2
     appVersion: 2.5.2
-    created: "2026-12-01T23:32:57.962538546Z"
+    created: "2026-12-01T23:44:25.806042641Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3402,7 +3402,7 @@ entries:
     version: 1.0.5
   - apiVersion: v2
     appVersion: 2.5.2
-    created: "2026-12-01T23:32:57.916878394Z"
+    created: "2026-12-01T23:44:25.761925944Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3416,7 +3416,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: 2.5.1
-    created: "2026-12-01T23:32:57.892094513Z"
+    created: "2026-12-01T23:44:25.737187925Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3430,7 +3430,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: 2.5.0
-    created: "2026-12-01T23:32:57.867723247Z"
+    created: "2026-12-01T23:44:25.714237555Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3444,7 +3444,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 2.4.1
-    created: "2026-12-01T23:32:57.843991963Z"
+    created: "2026-12-01T23:44:25.689604497Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3458,7 +3458,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 2.3.12
-    created: "2026-12-01T23:32:57.819198962Z"
+    created: "2026-12-01T23:44:25.665688452Z"
     dependencies:
     - name: common
       repository: oci://oci.trueforge.org/truecharts
@@ -3470,4 +3470,4 @@ entries:
     urls:
     - https://arch-anes.github.io/charts/zfs-exporter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-01T23:32:51.920969969Z"
+generated: "2026-12-01T23:44:19.800987712Z"
