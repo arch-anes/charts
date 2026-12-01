@@ -1,0 +1,137 @@
+{{- if .Values.runtimeConfig }}
+{{- $runtimeConfigJob := .Values.runtimeConfigJob }}
+{{- $url := $runtimeConfigJob.url }}
+{{- if not $url }}
+{{- $httpPort := .Values.service.ports.http }}
+{{- if not $httpPort }}
+{{- fail "runtimeConfigJob.url must be set when service.ports.http is disabled" }}
+{{- end }}
+{{- $url = printf "http://%s:%v" (include "stalwart-mail.fullname" .) $httpPort }}
+{{- end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "stalwart-mail.fullname" . }}-runtime-config
+  labels:
+    {{- include "stalwart-mail.labels" . | nindent 4 }}
+    app.kubernetes.io/component: runtime-config
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        {{- include "stalwart-mail.labels" . | nindent 8 }}
+        app.kubernetes.io/component: runtime-config
+        {{- with $runtimeConfigJob.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with $runtimeConfigJob.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      restartPolicy: OnFailure
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "stalwart-mail.serviceAccountName" . }}
+      initContainers:
+        - name: render-runtime-config
+          image: "{{ coalesce $.Values.global.image.registry $runtimeConfigJob.rendererImage.registry }}/{{ $runtimeConfigJob.rendererImage.repository }}:{{ $runtimeConfigJob.rendererImage.tag }}"
+          imagePullPolicy: {{ coalesce $.Values.global.image.pullPolicy $runtimeConfigJob.rendererImage.pullPolicy }}
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              command -v envsubst > /dev/null 2>&1 || apk add --no-cache gettext
+
+              # substitute only variables that are set, so other `$` sequences stay untouched
+              variables=$(env | cut -d= -f1 | grep -E '^[A-Za-z_][A-Za-z0-9_]*$' | sed 's/.*/${&}/' | tr '\n' ' ')
+              envsubst "$variables" < /config/runtime-config.ndjson > /rendered/runtime-config.ndjson
+
+              # wait until the management API is reachable (max. 5 minutes)
+              deadline=$(( $(date +%s) + 300 ))
+              until wget -qO- "$STALWART_URL/healthz/ready" > /dev/null 2>&1; do
+                if [ "$(date +%s)" -ge "$deadline" ]; then
+                  echo "Timed out waiting for Stalwart at $STALWART_URL" >&2
+                  exit 1
+                fi
+                echo "Waiting for Stalwart at $STALWART_URL..."
+                sleep 5
+              done
+          env:
+            {{- with .Values.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- with $runtimeConfigJob.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            - name: STALWART_URL
+              value: {{ $url | quote }}
+          envFrom:
+            {{- if .Values.secrets.create }}
+            - secretRef:
+                name: {{ include "stalwart-mail.fullname" . }}-env
+            {{- end }}
+            {{- with .Values.envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- with $runtimeConfigJob.envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          volumeMounts:
+            - name: runtime-config
+              mountPath: /config
+              readOnly: true
+            - name: rendered-runtime-config
+              mountPath: /rendered
+      containers:
+        - name: apply-runtime-config
+          image: "{{ coalesce $.Values.global.image.registry $runtimeConfigJob.image.registry }}/{{ $runtimeConfigJob.image.repository }}:{{ $runtimeConfigJob.image.tag }}"
+          imagePullPolicy: {{ coalesce $.Values.global.image.pullPolicy $runtimeConfigJob.image.pullPolicy }}
+          args:
+            - apply
+            - --file
+            - /rendered/runtime-config.ndjson
+          env:
+            {{- with $runtimeConfigJob.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            - name: STALWART_URL
+              value: {{ $url | quote }}
+            - name: STALWART_USER
+              value: {{ $runtimeConfigJob.auth.username | quote }}
+            {{- if or .Values.secrets.create $runtimeConfigJob.auth.passwordSecret.name }}
+            - name: STALWART_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ default (printf "%s-env" (include "stalwart-mail.fullname" .)) $runtimeConfigJob.auth.passwordSecret.name }}
+                  key: {{ $runtimeConfigJob.auth.passwordSecret.key }}
+            {{- end }}
+          envFrom:
+            {{- if .Values.secrets.create }}
+            - secretRef:
+                name: {{ include "stalwart-mail.fullname" . }}-env
+            {{- end }}
+            {{- with .Values.envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- with $runtimeConfigJob.envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          volumeMounts:
+            - name: rendered-runtime-config
+              mountPath: /rendered
+              readOnly: true
+      volumes:
+        - name: runtime-config
+          configMap:
+            name: {{ include "stalwart-mail.fullname" . }}-runtime-config
+        - name: rendered-runtime-config
+          emptyDir: {}
+{{- end }}

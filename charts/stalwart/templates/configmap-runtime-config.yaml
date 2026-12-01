@@ -1,0 +1,15 @@
+{{- if .Values.runtimeConfig }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "stalwart-mail.fullname" . }}-runtime-config
+  labels:
+    {{- include "stalwart-mail.labels" . | nindent 4 }}
+    app.kubernetes.io/component: runtime-config
+data:
+  "runtime-config.ndjson": |
+    {{- range .Values.runtimeConfig }}
+    {{ tpl (toRawJson .) $ }}
+    {{- end }}
+{{- end }}

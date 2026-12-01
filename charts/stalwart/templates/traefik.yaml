@@ -15,8 +15,7 @@ spec:
         - name: {{ include "stalwart-mail.fullname" $ }}
           port: {{ $port }}
           {{- if $config.proxyProtocol }}
-          proxyProtocol:
-            version: 2
+          serversTransport: {{ include "stalwart-mail.fullname" $ }}
           {{- end }}
   {{- if $config.passthroughTLS }}
   tls:

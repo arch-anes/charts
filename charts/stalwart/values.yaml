@@ -36,6 +36,84 @@ config:
     "@type": "Value"
     secret: ""
 
+# -- Declarative Stalwart configuration, applied by a post-install/post-upgrade
+# Job through `stalwart-cli apply`.
+# Every entry is one operation of the plan file format
+# (https://stalw.art/docs/management/cli/plan-format/) and is rendered as one
+# NDJSON line. Values are templated by Helm and support substitution of
+# `${ENV_VAR}` from `runtimeConfigJob.env`/`runtimeConfigJob.envFrom`, so
+# secrets do not have to be stored in the values.
+# @section -- Runtime Configuration
+runtimeConfig: []
+# - "@type": upsert
+#   object: Domain
+#   matchOn:
+#     - name
+#   value:
+#     example:
+#       name: example.com
+#       description: ${DOMAIN_DESCRIPTION}
+# # activate the applied settings without a restart
+# - "@type": create
+#   object: Action
+#   value:
+#     reload:
+#       "@type": ReloadSettings
+
+runtimeConfigJob:
+  # -- Stalwart management URL. Defaults to the Service of this release.
+  # @section -- Runtime Configuration
+  url: ""
+  image:
+    # -- CLI image registry.
+    # @section -- Runtime Configuration
+    registry: ghcr.io
+    # -- CLI image repository.
+    # @section -- Runtime Configuration
+    repository: stalwartlabs/cli
+    # -- CLI image tag.
+    # @section -- Runtime Configuration
+    tag: "2.0.1"
+    # -- CLI image pull policy.
+    # @section -- Runtime Configuration
+    pullPolicy: IfNotPresent
+  rendererImage:
+    # -- Renderer image registry (requires a shell and envsubst, or apk to install it).
+    # @section -- Runtime Configuration
+    registry: docker.io
+    # -- Renderer image repository.
+    # @section -- Runtime Configuration
+    repository: alpine
+    # -- Renderer image tag.
+    # @section -- Runtime Configuration
+    tag: "3.24"
+    # -- Renderer image pull policy.
+    # @section -- Runtime Configuration
+    pullPolicy: IfNotPresent
+  auth:
+    # -- Stalwart administrator username (the recovery administrator by default).
+    # @section -- Runtime Configuration
+    username: admin
+    passwordSecret:
+      # -- Password secret. Defaults to the env secret of this chart.
+      # @section -- Runtime Configuration
+      name: ""
+      # -- Password secret key.
+      # @section -- Runtime Configuration
+      key: FALLBACK_ADMIN_SECRET
+  # -- Extra job environment variables (also used for `${ENV_VAR}` substitution).
+  # @section -- Runtime Configuration
+  env: []
+  # -- Extra job environment sources (also used for `${ENV_VAR}` substitution).
+  # @section -- Runtime Configuration
+  envFrom: []
+  # -- Apply Job Pod labels.
+  # @section -- Runtime Configuration
+  podLabels: {}
+  # -- Apply Job Pod annotations.
+  # @section -- Runtime Configuration
+  podAnnotations: {}
+
 secrets:
   # -- enables env secret creation from secrets.env values
   #    NOTE: The env variables below should be manually
@@ -378,16 +456,20 @@ env:
 
 envFrom: []
 
-podSecurityContext: {}
-  # fsGroup: 2000
+# -- Pod security context for the Stalwart pod. The official image runs as
+# UID/GID 2000; fsGroup makes persistent volumes writable.
+podSecurityContext:
+  fsGroup: 2000
 
-securityContext: {}
+# -- Container security context for the Stalwart container.
+securityContext:
+  runAsUser: 2000
+  runAsGroup: 2000
   # capabilities:
   #   drop:
   #   - ALL
   # readOnlyRootFilesystem: true
   # runAsNonRoot: true
-  # runAsUser: 1000
 
 service:
   type: ClusterIP
@@ -405,7 +487,8 @@ service:
     pop3: 110
     pop3s: 995
     sieve: 4190
-    http: 80
+    # Stalwart's recovery/bootstrap listener binds to 8080 by default.
+    http: 8080
     https: 443
 
 livenessProbe:
@@ -450,6 +533,9 @@ ingress:
   #    hosts:
   #      - chart-example.local
 
+# -- Deploy Traefik TCP routes for the configured service ports.
+# Routes with a truthy `proxyProtocol` value reference the release-wide
+# ServersTransportTCP (requires Traefik >= v3.5.2 CRDs).
 traefik:
   enabled: false
   ports:

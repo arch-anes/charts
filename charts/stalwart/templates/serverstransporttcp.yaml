@@ -1,0 +1,12 @@
+{{- if .Values.traefik.enabled }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransportTCP
+metadata:
+  name: {{ include "stalwart-mail.fullname" . }}
+  labels:
+    {{- include "stalwart-mail.labels" . | nindent 4 }}
+spec:
+  proxyProtocol:
+    version: 2
+{{- end }}

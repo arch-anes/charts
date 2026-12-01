@@ -2,7 +2,8 @@ service:
   ipFamilies:
     - IPv6
 
-twake:
-  enabled: true
-  ingress:
+webclients:
+  twake:
     enabled: true
+    ingress:
+      enabled: true

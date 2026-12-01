@@ -1,13 +1,13 @@
 ---
-title: "stalwart-mail"
+title: "stalwart"
 
 description: "Helm Chart for Stalwart Mail Server - Secure & Modern All-in-One Mail Server (IMAP, JMAP, SMTP)"
 
 ---
 
-# stalwart-mail
+# stalwart
 
-![Version: 2.2.0](https://img.shields.io/badge/Version-2.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.16.27](https://img.shields.io/badge/AppVersion-0.16.27-informational?style=flat-square)
+![Version: 2.3.0](https://img.shields.io/badge/Version-2.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.2.2](https://img.shields.io/badge/AppVersion-1.2.2-informational?style=flat-square)
 
 Helm Chart for Stalwart Mail Server - Secure & Modern All-in-One Mail Server (IMAP, JMAP, SMTP)
 
@@ -22,7 +22,7 @@ Helm Chart for Stalwart Mail Server - Secure & Modern All-in-One Mail Server (IM
 Current stalwart is not stable and we are also not stable.
 
 We have current known issues:
-* cluster setup is not fully supported (so please keep replicas=1), see more in [issue for cluster](https://codeberg.org/wrenix/helm-charts/issues/294)
+* cluster setup is not fully supported (so please keep replicas=1), see more in [the chart issues](https://github.com/arch-anes/charts/issues)
 * toml interpreter of stalwart and golang (helm) are different, so we remove all `.0` in the rendering to be compatible with stalwart-toml
 {{< /callout >}}
 
@@ -30,22 +30,24 @@ We have current known issues:
 
 Helm must be installed and setup to your kubernetes cluster to use the charts.
 Refer to Helm's [documentation](https://helm.sh/docs) to get started.
-Once Helm has been set up correctly, fetch the charts as follows:
+Once Helm has been set up correctly, add the repository and fetch the chart as follows:
 
 ```bash
-helm pull oci://codeberg.org/wrenix/helm-charts/stalwart-mail
+helm repo add arch-anes https://arch-anes.github.io/charts
+helm repo update
+helm pull arch-anes/stalwart
 ```
 
 You can install a chart release using the following command:
 
 ```bash
-helm install stalwart-mail-release oci://codeberg.org/wrenix/helm-charts/stalwart-mail --values values.yaml
+helm install stalwart-release arch-anes/stalwart --values values.yaml
 ```
 
 To uninstall a chart release use `helm`'s delete command:
 
 ```bash
-helm uninstall stalwart-mail-release
+helm uninstall stalwart-release
 ```
 
 ## Requirements
@@ -53,6 +55,28 @@ helm uninstall stalwart-mail-release
 | Repository | Name | Version |
 |------------|------|---------|
 | https://nats-io.github.io/k8s/helm/charts/ | nats | 2.15.3 |
+
+## Migrating from the TrueCharts-based chart
+
+This chart no longer depends on the TrueCharts `common` library. Existing values
+map to the upstream wrenix chart structure:
+
+| Previous value | New value |
+| --- | --- |
+| `image`, `imageCli` | `image`, `runtimeConfigJob.image` |
+| `service.main.ports.*` | `service.ports.*` (set a port to `null` to disable it) |
+| `workload.main.podSpec.containers.main.env` | `env` |
+| `stalwart.baseConfig` | `config` |
+| `stalwart.runtimeConfig` | `runtimeConfig` |
+| `metrics.main` | `prometheus.servicemonitor` |
+| `persistence.data` | `persistence` |
+| `persistence.certificates` | `certificate.secretName` |
+| `ingressRouteTCP` | `traefik` |
+
+The old chart created arbitrary `persistence` mounts, such as the PostgreSQL
+client certificate secret. Use the top-level `volumes` and `volumeMounts` values
+for those mounts, and use `extraManifests` for additional ConfigMaps or other
+resources.
 
 ## Values
 
@@ -67,8 +91,8 @@ helm uninstall stalwart-mail-release
 | nats.promExporter.podMonitor.enabled | bool | `false` | deploy pod monitor for NATS prometheus exporter (in coordinator setup) |
 | prometheus.servicemonitor.enabled | bool | `false` | deploy servicemonitor |
 | prometheus.servicemonitor.labels | object | `{}` | label of servicemonitor |
-| secrets.env.METRICS_SECRET | string | `"scrape_metrics_password"` | basic auth metrics password in secret for stalwart-mail |
-| secrets.env.METRICS_USERNAME | string | `"scrape_metrics_user"` | basic auth metrics username in secret for stalwart-mail |
+| secrets.env.METRICS_SECRET | string | `"scrape_metrics_password"` | basic auth metrics password in secret for Stalwart |
+| secrets.env.METRICS_USERNAME | string | `"scrape_metrics_user"` | basic auth metrics username in secret for Stalwart |
 
 ### Cluster
 
@@ -78,6 +102,28 @@ helm uninstall stalwart-mail-release
 | nats.enabled | bool | `false` | deploy a NATS and configure stalwart to use it as coordinator |
 | replicaCount | int | `1` | replicas |
 | updateStrategy | object | `{}` | updateStrategy |
+
+### Runtime Configuration
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| runtimeConfig | list | `[]` | Declarative Stalwart configuration, applied by a post-install/post-upgrade Job through `stalwart-cli apply`. Every entry is one operation of the plan file format (https://stalw.art/docs/management/cli/plan-format/) and is rendered as one NDJSON line. Values are templated by Helm and support substitution of `${ENV_VAR}` from `runtimeConfigJob.env`/`runtimeConfigJob.envFrom`, so secrets do not have to be stored in the values. |
+| runtimeConfigJob.auth.passwordSecret.key | string | `"FALLBACK_ADMIN_SECRET"` | Password secret key. |
+| runtimeConfigJob.auth.passwordSecret.name | string | `""` | Password secret. Defaults to the env secret of this chart. |
+| runtimeConfigJob.auth.username | string | `"admin"` | Stalwart administrator username (the recovery administrator by default). |
+| runtimeConfigJob.env | list | `[]` | Extra job environment variables (also used for `${ENV_VAR}` substitution). |
+| runtimeConfigJob.envFrom | list | `[]` | Extra job environment sources (also used for `${ENV_VAR}` substitution). |
+| runtimeConfigJob.image.pullPolicy | string | `"IfNotPresent"` | CLI image pull policy. |
+| runtimeConfigJob.image.registry | string | `"ghcr.io"` | CLI image registry. |
+| runtimeConfigJob.image.repository | string | `"stalwartlabs/cli"` | CLI image repository. |
+| runtimeConfigJob.image.tag | string | `"2.0.1"` | CLI image tag. |
+| runtimeConfigJob.podAnnotations | object | `{}` | Apply Job Pod annotations. |
+| runtimeConfigJob.podLabels | object | `{}` | Apply Job Pod labels. |
+| runtimeConfigJob.rendererImage.pullPolicy | string | `"IfNotPresent"` | Renderer image pull policy. |
+| runtimeConfigJob.rendererImage.registry | string | `"docker.io"` | Renderer image registry (requires a shell and envsubst, or apk to install it). |
+| runtimeConfigJob.rendererImage.repository | string | `"alpine"` | Renderer image repository. |
+| runtimeConfigJob.rendererImage.tag | string | `"3.24"` | Renderer image tag. |
+| runtimeConfigJob.url | string | `""` | Stalwart management URL. Defaults to the Service of this release. |
 
 ### Authentification
 
@@ -183,7 +229,7 @@ helm uninstall stalwart-mail-release
 | persistence.storageClass | string | `nil` | Persistent Volume Storage Class If defined, storageClassName: <storageClass> If set to "-", storageClassName: "", which disables dynamic provisioning If undefined (the default) or set to null, no storageClassName spec is   set, choosing the default provisioner.  (gp2 on AWS, standard on   GKE, AWS & OpenStack) |
 | podAnnotations | object | `{}` |  |
 | podLabels | object | `{}` |  |
-| podSecurityContext | object | `{}` |  |
+| podSecurityContext | object | `{"fsGroup":2000}` | Pod security context for the Stalwart pod. The official image runs as UID/GID 2000; fsGroup makes persistent volumes writable. |
 | readinessProbe.httpGet.httpHeaders[0] | object | `{"name":"X-Forwarded-For","value":"127.0.0.1"}` | send fake X-Forwarded-For for not generate warnings |
 | readinessProbe.httpGet.path | string | `"/healthz/ready"` |  |
 | readinessProbe.httpGet.port | string | `"http"` |  |
@@ -191,12 +237,12 @@ helm uninstall stalwart-mail-release
 | readinessProbe.periodSeconds | int | `10` |  |
 | resources | object | `{}` |  |
 | secrets.create | bool | `true` | enables env secret creation from secrets.env values    NOTE: The env variables below should be manually    passed in the pod if disabled. |
-| securityContext | object | `{}` |  |
+| securityContext | object | `{"runAsGroup":2000,"runAsUser":2000}` | Container security context for the Stalwart container. |
 | service.annotations | object | `{}` |  |
 | service.externalTrafficPolicy | string | `nil` |  |
 | service.ipFamilies[0] | string | `"IPv4"` |  |
 | service.ipFamilyPolicy | string | `"SingleStack"` | other option is RequireDualStack |
-| service.ports.http | int | `80` |  |
+| service.ports.http | int | `8080` |  |
 | service.ports.https | int | `443` |  |
 | service.ports.imap | int | `143` |  |
 | service.ports.imaptls | int | `993` |  |
