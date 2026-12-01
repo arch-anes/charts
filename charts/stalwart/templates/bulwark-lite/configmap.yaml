@@ -1,0 +1,15 @@
+{{- with .Values.webclients.bulwarkLite }}
+{{- if .enabled }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "stalwart-mail.fullname" $ }}-bulwarklite
+  labels:
+    {{- include "stalwart-mail.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: bulwarklite
+data:
+  "config.json": |
+    {{- tpl (toJson .configJSON) $ | nindent 4 }}
+{{- end }}
+{{- end }}

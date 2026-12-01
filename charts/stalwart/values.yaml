@@ -1,301 +1,619 @@
-image:
-  repository: stalwartlabs/stalwart
-  tag: "v{{ .Chart.AppVersion }}"
-  pullPolicy: IfNotPresent
-
-imageCli:
-  repository: ghcr.io/stalwartlabs/cli
-  tag: 2.0.1
-  pullPolicy: IfNotPresent
-
 global:
-  labels: {}
+  image:
+    # -- if set it will overwrite all registry entries
+    registry:
+    # -- if set it will overwrite all pullPolicy
+    pullPolicy:
+
+# -- replicas
+# @section -- Cluster
+replicaCount: 1
+# -- updateStrategy
+# @section -- Cluster
+updateStrategy: {}
+
+image:
+  # -- image registry (could be overwritten by global.image.registry)
+  registry: ghcr.io
+  # -- image repository
+  repository: stalwartlabs/stalwart
+  # -- This sets the pull policy for images. (could be overwritten by global.image.pullPolicy)
+  pullPolicy: IfNotPresent
+  # -- image tag - Overrides the image tag whose default is the chart appVersion.
+  tag: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# -- json config for stalwart
+config:
+  "@type": ""
+  host: ""
+  database: ""
+  authUsername: ""
+  authSecret:
+    "@type": "Value"
+    secret: ""
+
+secrets:
+  # -- enables env secret creation from secrets.env values
+  #    NOTE: The env variables below should be manually
+  #    passed in the pod if disabled.
+  create: true
+  env:
+    # -- password for fallback authentfication (env)
+    # @section -- Authentification
+    FALLBACK_ADMIN_SECRET: supersecret
+    # -- basic auth metrics username in secret for stalwart-mail
+    # @section -- Observability
+    METRICS_USERNAME: "scrape_metrics_user"
+    # -- basic auth metrics password in secret for stalwart-mail
+    # @section -- Observability
+    METRICS_SECRET: "scrape_metrics_password"
+
+nats:
+  # -- deploy a NATS and configure stalwart to use it as coordinator
+  # @section -- Cluster
+  enabled: false
+  # -- NATS configure
+  # @section -- Cluster
+  config: {}
+  promExporter:
+    # -- deploy prometheus exporter to NATS (in coordinator setup)
+    # @section -- Observability
+    enabled: false
+    podMonitor:
+      # -- deploy pod monitor for NATS prometheus exporter (in coordinator setup)
+      # @section -- Observability
+      enabled: false
+webclients:
+  networkPolicy:
+    enabled: false
+    ingress:
+      http: []
+    egress:
+      enabled: true
+      extra: []
+
+  twake:
+    # -- deploy a
+    # @section -- Twake Webmail Client
+    enabled: false
+    image:
+      # -- image registry (could be overwritten by global.image.registry)
+      # @section -- Twake Webmail Client
+      registry: ghcr.io
+      # -- image repository
+      # @section -- Twake Webmail Client
+      repository: linagora/tmail-web
+      # -- This sets the pull policy for images. (could be overwritten by global.image.pullPolicy)
+      # @section -- Twake Webmail Client
+      pullPolicy: IfNotPresent
+      # -- image tag
+      # @section -- Twake Webmail Client
+      tag: "v0.42.1"
+
+    config:
+      env:
+        SERVER_URL: "https://{{ (.Values.ingress.hosts | first).host }}/"
+        DOMAIN_REDIRECT_URL: "https://{{ (.Values.webclients.twake.ingress.hosts | first).host }}"
+        WEB_OIDC_CLIENT_ID: "teammail-web"
+        OIDC_SCOPES:
+          - openid
+          - profile
+          - email
+          - offline_access
+        APP_GRID_AVAILABLE: "supported"
+        FORWARD_WARNING_MESSAGE: ""
+        PLATFORM: other
+        WS_ECHO_PING: true
+        FORCE_EMAIL_QUERY: false
+      dashboard:
+        apps:
+          - name: "Administration"
+            publicIconUri: "https://{{ (.Values.ingress.hosts | first).host }}/apple-touch-icon.png"
+            appLink: "https://{{ (.Values.ingress.hosts | first).host }}"
+
+    podAnnotations: {}
+    podLabels: {}
+
+    podSecurityContext: {}
+    securityContext: {}
+
+    livenessProbe:
+      httpGet:
+        path: /
+        port: http
+      initialDelaySeconds: 5
+      periodSeconds: 10
+
+    readinessProbe:
+      httpGet:
+        path: /
+        port: http
+      initialDelaySeconds: 30
+      periodSeconds: 10
+
+    resources: {}
+
+    nodeSelector: {}
+
+    tolerations: []
+
+    affinity: {}
+
+    # -- Additional volumes on the output Deployment definition.
+    # @section -- Twake Webmail Client
+    volumes: []
+    # -- Additional volumeMounts on the output Deployment definition.
+    # @section -- Twake Webmail Client
+    volumeMounts: []
+
+    service:
+      # -- service type
+      # @section -- Twake Webmail Client
+      type: ClusterIP
+      ipFamilies: ["IPv4"]
+      # -- other option is RequireDualStack
+      # @section -- Twake Webmail Client
+      ipFamilyPolicy: "SingleStack"
+      annotations: {}
+
+    ingress:
+      enabled: false
+      className: ""
+      annotations: {}
+        # kubernetes.io/ingress.class: nginx
+        # kubernetes.io/tls-acme: "true"
+      hosts:
+        - host: chart-example.local
+          paths:
+            - path: /
+              pathType: ImplementationSpecific
+      tls: []
+      #  - secretName: chart-example-tls
+      #    hosts:
+      #      - chart-example.local
+
+  rootFr:
+    # -- deploy a
+    # @section -- Root-FR Webmail Client
+    enabled: false
+    image:
+      # -- image registry (could be overwritten by global.image.registry)
+      # @section -- Root-FR Webmail Client
+      registry: ghcr.io
+      # -- image repository
+      # @section -- Root-FR Webmail Client
+      repository: root-fr/jmap-webmail
+      # -- This sets the pull policy for images. (could be overwritten by global.image.pullPolicy)
+      # @section -- Root-FR Webmail Client
+      pullPolicy: IfNotPresent
+      # -- image tag
+      # @section -- Root-FR Webmail Client
+      tag: "1.7.3"
+
+    config:
+      env:
+        APP_NAME: "My Stalwart Webmail"
+        JMAP_SERVER_URL: "https://{{ (.Values.ingress.hosts | first).host }}/"
+        SESSION_SECRET:
+          valueFrom:
+            secretKeyRef:
+              name: '{{ printf "%s-rootfr" (include "stalwart-mail.fullname" .) }}'
+              key: "session_secret"
+
+    create:
+      sessionSecret: true
+
+    podAnnotations: {}
+    podLabels: {}
+
+    podSecurityContext: {}
+    securityContext: {}
+
+    livenessProbe:
+      httpGet:
+        path: /api/health
+        port: http
+      initialDelaySeconds: 5
+      periodSeconds: 10
+
+    readinessProbe:
+      httpGet:
+        path: /api/health
+        port: http
+      initialDelaySeconds: 30
+      periodSeconds: 10
+
+    resources: {}
+
+    nodeSelector: {}
+
+    tolerations: []
+
+    affinity: {}
+
+    # -- Additional volumes on the output Deployment definition.
+    # @section -- Root-FR Webmail Client
+    volumes: []
+    # -- Additional volumeMounts on the output Deployment definition.
+    # @section -- Root-FR Webmail Client
+    volumeMounts: []
+
+    service:
+      # -- service type
+      # @section -- Root-FR Webmail Client
+      type: ClusterIP
+      ipFamilies: ["IPv4"]
+      # -- other option is RequireDualStack
+      # @section -- Root-FR Webmail Client
+      ipFamilyPolicy: "SingleStack"
+      annotations: {}
+    ingress:
+      enabled: false
+      className: ""
+      annotations: {}
+        # kubernetes.io/ingress.class: nginx
+        # kubernetes.io/tls-acme: "true"
+      hosts:
+        - host: chart-example.local
+          paths:
+            - path: /
+              pathType: ImplementationSpecific
+      tls: []
+      #  - secretName: chart-example-tls
+      #    hosts:
+      #      - chart-example.local
+
+  bulwarkLite:
+    # -- deploy a
+    # @section -- Bulwark Lite Webmail Client
+    enabled: false
+    image:
+      # -- image registry (could be overwritten by global.image.registry)
+      # @section -- Bulwark Lite Webmail Client
+      registry: ghcr.io
+      # -- image repository
+      # @section -- Bulwark Lite Webmail Client
+      repository: bulwarkmail/webmail-lite
+      # -- This sets the pull policy for images. (could be overwritten by global.image.pullPolicy)
+      # @section -- Bulwark Lite Webmail Client
+      pullPolicy: IfNotPresent
+      # -- image tag
+      # @section -- Bulwark Lite Webmail Client
+      tag: "1.22.0"
+
+    # @section -- Bulwark Lite Webmail Client
+    configJSON:
+      appName: "Bulwark Webmail"
+      jmapServerUrl: "https://{{ (.Values.ingress.hosts | first).host }}/"
+      allowCustomJmapEndpoint: false
+      rememberMeEnabled: true
+      demoMode: false
+
+    env:
+
+    podAnnotations: {}
+    podLabels: {}
+
+    podSecurityContext: {}
+    securityContext: {}
+
+    livenessProbe:
+      httpGet:
+        path: /lite-build.json
+        port: http
+      initialDelaySeconds: 5
+      periodSeconds: 10
+
+    readinessProbe:
+      httpGet:
+        path: /lite-build.json
+        port: http
+      initialDelaySeconds: 30
+      periodSeconds: 10
+
+    resources: {}
+
+    nodeSelector: {}
+
+    tolerations: []
+
+    affinity: {}
+
+    # -- Additional volumes on the output Deployment definition.
+    # @section -- Bulwark Lite Webmail Client
+    volumes: []
+    # -- Additional volumeMounts on the output Deployment definition.
+    # @section -- Bulwark Lite Webmail Client
+    volumeMounts: []
+
+    service:
+      # -- service type
+      # @section -- Bulwark Lite Webmail Client
+      type: ClusterIP
+      ipFamilies: ["IPv4"]
+      # -- other option is RequireDualStack
+      # @section -- Bulwark Lite Webmail Client
+      ipFamilyPolicy: "SingleStack"
+      annotations: {}
+    ingress:
+      enabled: false
+      className: ""
+      annotations: {}
+        # kubernetes.io/ingress.class: nginx
+        # kubernetes.io/tls-acme: "true"
+      hosts:
+        - host: chart-example.local
+          paths:
+            - path: /
+              pathType: ImplementationSpecific
+      tls: []
+      #  - secretName: chart-example-tls
+      #    hosts:
+      #      - chart-example.local
+
+
+serviceAccount:
+  # -- Specifies whether a service account should be created
+  create: false
+  # -- Automatically mount a ServiceAccount's API credentials?
+  automount: true
+  # -- Annotations to add to the service account
   annotations: {}
+  # -- The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+env:
+  - name: "STALWART_RECOVERY_MODE"
+    value: "1"
+  - name: "STALWART_RECOVERY_ADMIN"
+    value: "admin:$(FALLBACK_ADMIN_SECRET)"
+
+envFrom: []
+
+podSecurityContext: {}
+  # fsGroup: 2000
+
+securityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
 
 service:
-  main:
-    ports:
-      main:
-        port: 8080
-      smtp:
-        enabled: true
-        port: 25
-        protocol: tcp
-      smtps:
-        enabled: true
-        port: 465
-        protocol: tcp
-      submission:
-        enabled: true
-        port: 587
-        protocol: tcp
-      imap:
-        enabled: true
-        port: 143
-        protocol: tcp
-      imaps:
-        enabled: true
-        port: 993
-        protocol: tcp
-      pop3:
-        enabled: false
-        port: 110
-        protocol: tcp
-      pop3s:
-        enabled: false
-        port: 995
-        protocol: tcp
-      sieve:
-        enabled: true
-        port: 4190
-        protocol: tcp
-      https:
-        enabled: false
-        port: 443
-        protocol: tcp
+  type: ClusterIP
+  externalTrafficPolicy:
+  ipFamilies: ["IPv4"]
+  # -- other option is RequireDualStack
+  ipFamilyPolicy: "SingleStack"
+  annotations: {}
+  ports:
+    smtp: 25
+    submission: 587
+    submissions: 465
+    imap: 143
+    imaptls: 993
+    pop3: 110
+    pop3s: 995
+    sieve: 4190
+    http: 80
+    https: 443
 
-workload:
-  main:
-    type: StatefulSet
-    podSpec:
-      securityContext:
-        fsGroup: 2000
-      containers:
-        main:
-          probes:
-            readiness:
-              enabled: true
-              type: http
-              path: /healthz/ready
-            liveness:
-              enabled: true
-              type: http
-              path: /healthz/live
-            startup:
-              enabled: true
-              type: http
-              path: /healthz/live
-          # See https://stalw.art/docs/configuration/environment-variables/
-          env: {}
-          securityContext:
-            runAsUser: 2000
-            runAsGroup: 2000
+livenessProbe:
+  httpGet:
+    path: /healthz/live
+    port: http
+    httpHeaders:
+      # -- send fake X-Forwarded-For for not generate warnings
+      - name: "X-Forwarded-For"
+        value: "127.0.0.1"
+  initialDelaySeconds: 5
+  periodSeconds: 10
 
-  # Configuration Job to apply the declarative plan
-  apply-config:
-    enabled: "{{ not (empty .Values.stalwart.runtimeConfig) }}"
-    type: Job
-    annotations:
-      "helm.sh/hook": post-install,post-upgrade
-      "helm.sh/hook-weight": "5"
-      "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
-    podSpec:
-      restartPolicy: OnFailure
-      securityContext:
-        fsGroup: 65532
-      initContainers:
-        wait-for-stalwart:
-          enabled: true
-          type: init
-          imageSelector: ubuntuImage
-          command:
-            - /bin/sh
-            - -c
-            - |
-              echo "Rendering applied-config.json with environment variables..."
-              envsubst < /etc/stalwart/runtime-config.ndjson > /etc/stalwart-rendered/runtime-config.ndjson
-              cat /etc/stalwart-rendered/runtime-config.ndjson
+readinessProbe:
+  httpGet:
+    path: /healthz/ready
+    port: http
+    httpHeaders:
+      # -- send fake X-Forwarded-For for not generate warnings
+      - name: "X-Forwarded-For"
+        value: "127.0.0.1"
+  initialDelaySeconds: 30
+  periodSeconds: 10
 
-              # Wait for the service to be reachable
-              STALWART_HOST="{{ include "tc.v1.common.lib.chart.names.fullname" . }}"
-              until wget -qO- http://$STALWART_HOST:8080/healthz/ready > /dev/null 2>&1; do
-                echo "Waiting for Stalwart API at http://$STALWART_HOST:8080..."
-                sleep 5
-              done
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: admin.chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
 
-              echo "Done waiting for Stalwart API."
-      containers:
-        apply-config:
-          enabled: true
-          primary: true
-          imageSelector: imageCli
-          probes:
-            liveness:
-              enabled: false
-            readiness:
-              enabled: false
-            startup:
-              enabled: false
-          args:
-            - apply
-            - --url
-            - http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:8080
-            - --file
-            - /etc/stalwart-rendered/runtime-config.ndjson
-          env:
-            STALWART_USER: admin
-            STALWART_PASSWORD: "somepass"
-          securityContext:
-            readOnlyRootFilesystem: false
-            runAsUser: 65532
-            runAsGroup: 65532
+traefik:
+  enabled: false
+  ports:
+    smtp:
+      match:
+      entrypoint: smtp
+      proxyProtocol: true
+    submissions:
+      match:
+      entrypoint: smtps
+      proxyProtocol: true
+      passthroughTLS: true
+    imaptls:
+      match:
+      entrypoint: imaps
+      proxyProtocol: true
+      passthroughTLS: true
+    pop3s:
+      match:
+      entrypoint: pop3s
+      proxyProtocol: true
+      passthroughTLS: true
+    sieve:
+      match:
+      entrypoint: sieve
+      proxyProtocol: true
+      passthroughTLS: true
+    https:
+      match:
+      entrypoint: websecure
+      proxyProtocol: true
+      passthroughTLS: true
+
+certificate:
+  # -- not needed if certmanager is used
+  secretName:
+  certmanager:
+    enabled: true
+    issuerRef:
+      group: cert-manager.io
+      kind: ClusterIssuer
+      name: letsencrypt-prod
+    dnsNames:
+      - "chart-example.local"
+
+prometheus:
+  servicemonitor:
+    # -- deploy servicemonitor
+    # @section -- Observability
+    enabled: false
+    # -- label of servicemonitor
+    # @section -- Observability
+    labels: {}
+
+grafana:
+  dashboards:
+    # -- deploy grafana dashboard in configmap
+    # @section -- Observability
+    enabled: false
+    # -- label of configmap
+    # @section -- Observability
+    labels:
+      grafana_dashboard: "1"
+    # -- label of configmap
+    # @section -- Observability
+    annotations: {}
+
+resources: {}
+  # We usually recommend not to specify default resources and to leave this as a conscious
+  # choice for the user. This also increases chances charts run on environments with little
+  # resources, such as Minikube. If you do want to specify resources, uncomment the following
+  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+  # targetMemoryUtilizationPercentage: 80
+
+# -- Additional volumes on the output Deployment definition.
+volumes: []
+# - name: foo
+#   secret:
+#     secretName: mysecret
+#     optional: false
+
+# -- Additional volumeMounts on the output Deployment definition.
+volumeMounts: []
+# - name: foo
+#   mountPath: "/etc/foo"
+#   readOnly: true
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
 
 persistence:
-  data:
-    enabled: true
-    mountPath: /var/lib/stalwart
-    targetSelector:
-      main:
-        main: {}
-  config:
-    enabled: true
-    type: configmap
-    objectName: config
-    mountPath: /etc/stalwart
-    readOnly: true
-    targetSelectAll: true
-  logs:
-    enabled: true
-    type: emptyDir
-    mountPath: /var/log/stalwart
-    targetSelector:
-      main:
-        main: {}
-  rendered-config:
-    enabled: true
-    type: emptyDir
-    mountPath: /etc/stalwart-rendered
-    targetSelector:
-      apply-config:
-        wait-for-stalwart: {}
-        apply-config: {}
+  # -- Enable persistence using Persistent Volume Claims
+  # ref: http://kubernetes.io/docs/user-guide/persistent-volumes/
+  enabled: true
+  annotations: {}
+  # -- Persistent Volume Storage Class
+  # If defined, storageClassName: <storageClass>
+  # If set to "-", storageClassName: "", which disables dynamic provisioning
+  # If undefined (the default) or set to null, no storageClassName spec is
+  #   set, choosing the default provisioner.  (gp2 on AWS, standard on
+  #   GKE, AWS & OpenStack)
+  storageClass:
 
-configmap:
-  config:
-    enabled: true
-    data:
-      config.json: |
-        {{- .Values.stalwart.baseConfig | toPrettyJson | nindent 2 }}
-      runtime-config.ndjson: |
-        {{- range .Values.stalwart.runtimeConfig }}
-        {{ . | toJson }}
-        {{- end }}
+  # -- A manually managed Persistent Volume and Claim
+  # Requires persistence.enabled: true
+  # If defined, PVC must be created manually before volume will be bound
+  existingClaim:
 
-# See https://stalw.art/docs/configuration/declarative-deployments/
-# Each entry is written as an NDJSON line and applied by the post-install and
-# post-upgrade Job. The Job runs envsubst first, so use $VARIABLE or ${VARIABLE}
-# for values provided through its init container environment.
-stalwart:
-  baseConfig:
-    "@type": "PostgreSql"
-    host: postgres.db.svc.cluster.local
-    port: 5432
-    database: stalwart
-    authUsername: stalwart
-    authSecret:
-      "@type": "EnvironmentVariable"
-      variableName: POSTGRESQL_PASSWORD
-  runtimeConfig:
-    - "@type": update
-      object: DataStore
-      value:
-        "@type": PostgreSql
-        host: postgresql-primary
-        database: stalwart
-        authUsername: stalwart
-        authSecret:
-          "@type": "EnvironmentVariable"
-          variableName: POSTGRESQL_PASSWORD
-    - "@type": upsert
-      object: NetworkListener
-      matchOn:
-        - name
-      value:
-        smtp:
-          name: smtp
-          bind:
-            "[::]:25": true
-          protocol: smtp
-          useTls: false
-        smtps:
-          name: submissions
-          bind:
-            "[::]:465": true
-          protocol: smtp
-          tlsImplicit: true
-        imaps:
-          name: imaps
-          bind:
-            "[::]:993": true
-          protocol: imap
-          tlsImplicit: true
-        pop3s:
-          name: pop3s
-          bind:
-            "[::]:995": true
-          protocol: pop3
-          tlsImplicit: true
-    - "@type": create
-      object: Action
-      value:
-        reload:
-          "@type": "ReloadSettings"
+  # --  Do not create an PVC, direct use hostPath in Pod
+  hostPath:
+  # --  accessMode
+  accessMode: ReadWriteOnce
+  # -- size
+  size: 10Gi
 
-metrics:
-  main:
-    enabled: false
-    type: servicemonitor
-    targetSelector: main
-    endpoints:
-      - port: main
-        path: /metrics/prometheus
-
-# proxyProtocol creates a Traefik ServersTransportTCP per route and references it
-# from the IngressRouteTCP (requires Traefik >= v3.5.2 CRDs).
-ingressRouteTCP:
-  smtp:
-    enabled: true
-    match: HostSNI(`*`)
-    entryPoint: smtp
-    proxyProtocol:
-      version: 2
-  smtps:
-    enabled: true
-    match: HostSNI(`*`)
-    entryPoint: smtps
-    proxyProtocol:
-      version: 2
-    tls:
-      passthrough: true
-  submission:
-    enabled: true
-    match: HostSNI(`*`)
-    entryPoint: submission
-    proxyProtocol:
-      version: 2
-    tls:
-      passthrough: true
-  imaps:
-    enabled: true
-    match: HostSNI(`*`)
-    entryPoint: imaps
-    proxyProtocol:
-      version: 2
-    tls:
-      passthrough: true
-  pop3s:
-    enabled: true
-    match: HostSNI(`*`)
-    entryPoint: pop3s
-    proxyProtocol:
-      version: 2
-    tls:
-      passthrough: true
-  sieve:
-    enabled: true
-    match: HostSNI(`*`)
-    entryPoint: sieve
-    proxyProtocol:
-      version: 2
-    tls:
-      passthrough: true
+# -- Allows users to inject additional Kubernetes manifests (YAML) to be rendered with the release.
+# Could either be a list or a map
+# If a map, each key is the name of the manifest.
+# If an array, each item is a manifest, which can be a string (YAML block) or a YAML object.
+# Each item should be a string containing valid YAML. Example:
+# extraManifests:
+#   - |
+#     apiVersion: traefik.containo.us/v1alpha1
+#     kind: Middleware
+#     metadata:
+#       name: my-middleware
+#     spec:
+#       ...
+#   - |
+#     apiVersion: traefik.containo.us/v1alpha1
+#     kind: IngressRoute
+#     metadata:
+#       name: my-ingressroute
+#     spec:
+#       ...
+# Or as a map:
+# extraManifests:
+#   my-middleware:
+#     apiVersion: traefik.containo.us/v1alpha1
+#     kind: Middleware
+#     metadata:
+#       name: my-middleware
+#     spec:
+#       ...
+#   my-ingressroute:
+#     apiVersion: traefik.containo.us/v1alpha1
+#     kind: IngressRoute
+#     metadata:
+#       name: my-ingressroute
+#     spec:
+#       ...
+extraManifests: []
