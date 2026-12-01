@@ -120,9 +120,9 @@ resources.
 | runtimeConfigJob.podAnnotations | object | `{}` | Apply Job Pod annotations. |
 | runtimeConfigJob.podLabels | object | `{}` | Apply Job Pod labels. |
 | runtimeConfigJob.rendererImage.pullPolicy | string | `"IfNotPresent"` | Renderer image pull policy. |
-| runtimeConfigJob.rendererImage.registry | string | `"docker.io"` | Renderer image registry (requires a shell and envsubst, or apk to install it). |
-| runtimeConfigJob.rendererImage.repository | string | `"alpine"` | Renderer image repository. |
-| runtimeConfigJob.rendererImage.tag | string | `"3.24"` | Renderer image tag. |
+| runtimeConfigJob.rendererImage.registry | string | `"ghcr.io"` | Renderer image registry (requires a shell, wget, and envsubst). |
+| runtimeConfigJob.rendererImage.repository | string | `"trueforge-org/ubuntu"` | Renderer image repository. |
+| runtimeConfigJob.rendererImage.tag | string | `"26.04"` | Renderer image tag. |
 | runtimeConfigJob.url | string | `""` | Stalwart management URL. Defaults to the Service of this release. |
 
 ### Authentification
