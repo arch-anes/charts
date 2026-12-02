@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.1
+
+- Send a non-loopback `X-Forwarded-For` value from the liveness, readiness and
+  startup probes so Stalwart 1.x accepts them and stops logging
+  `http.x-forwarded-missing`.
+
 ## 2.3.0
 
 - Base the chart on the wrenix-helm-charts `stalwart-mail` chart.

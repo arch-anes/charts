@@ -7,7 +7,7 @@ description: "Helm Chart for Stalwart Mail Server - Secure & Modern All-in-One M
 
 # stalwart
 
-![Version: 2.3.0](https://img.shields.io/badge/Version-2.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.2.2](https://img.shields.io/badge/AppVersion-1.2.2-informational?style=flat-square)
+![Version: 2.4.1](https://img.shields.io/badge/Version-2.4.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.2.2](https://img.shields.io/badge/AppVersion-1.2.2-informational?style=flat-square)
 
 Helm Chart for Stalwart Mail Server - Secure & Modern All-in-One Mail Server (IMAP, JMAP, SMTP)
 
@@ -213,6 +213,7 @@ resources.
 | ingress.hosts[1].paths[0].path | string | `"/"` |  |
 | ingress.hosts[1].paths[0].pathType | string | `"ImplementationSpecific"` |  |
 | ingress.tls | list | `[]` |  |
+| livenessProbe.httpGet.httpHeaders[0] | object | `{"name":"X-Forwarded-For","value":"192.0.2.1"}` | non-loopback X-Forwarded-For so the probe is accepted |
 | livenessProbe.httpGet.path | string | `"/healthz/live"` |  |
 | livenessProbe.httpGet.port | string | `"http"` |  |
 | livenessProbe.initialDelaySeconds | int | `5` |  |
@@ -229,6 +230,7 @@ resources.
 | podAnnotations | object | `{}` |  |
 | podLabels | object | `{}` |  |
 | podSecurityContext | object | `{"fsGroup":2000}` | Pod security context for the Stalwart pod. The official image runs as UID/GID 2000; fsGroup makes persistent volumes writable. |
+| readinessProbe.httpGet.httpHeaders[0] | object | `{"name":"X-Forwarded-For","value":"192.0.2.1"}` | non-loopback X-Forwarded-For so the probe is accepted |
 | readinessProbe.httpGet.path | string | `"/healthz/ready"` |  |
 | readinessProbe.httpGet.port | string | `"http"` |  |
 | readinessProbe.initialDelaySeconds | int | `30` |  |
@@ -256,6 +258,7 @@ resources.
 | serviceAccount.create | bool | `false` | Specifies whether a service account should be created |
 | serviceAccount.name | string | `""` | The name of the service account to use. If not set and create is true, a name is generated using the fullname template |
 | startupProbe.failureThreshold | int | `30` |  |
+| startupProbe.httpGet.httpHeaders[0] | object | `{"name":"X-Forwarded-For","value":"192.0.2.1"}` | non-loopback X-Forwarded-For so the probe is accepted |
 | startupProbe.httpGet.path | string | `"/healthz/live"` |  |
 | startupProbe.httpGet.port | string | `"http"` |  |
 | startupProbe.periodSeconds | int | `5` |  |
