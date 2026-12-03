@@ -32,6 +32,10 @@ workload:
           env:
             OPENCODE_SERVER_USERNAME: opencode
             OPENCODE_SERVER_PASSWORD: ""
+            # Keep Podman's runtime configuration on a writable mount instead
+            # of the read-only root filesystem.
+            CONTAINERS_CONF: /opt/podman/containers.conf
+            CONTAINERS_STORAGE_CONF: /opt/podman/storage.conf
           args:
             - serve
             - --hostname
@@ -58,11 +62,49 @@ securityContext:
         - SETFCAP
         - SETUID
         - SETGID
+        # newuidmap is setuid-root and must open the child's uid_map. The
+        # container's bounding set lacks DAC_OVERRIDE, so it fails otherwise.
+        - DAC_OVERRIDE
 
 podOptions:
   # Run the pod in its own user namespace so that any privilege it does have
   # is scoped to the pod instead of the host user namespace.
   hostUsers: false
+
+# Rootless Podman runs in a nested user namespace. The subuid/subgid range
+# must fit inside the 65536 IDs mapped into the pod's user namespace, so the
+# image's default vscode:100000:65536 range cannot be used.
+configmap:
+  podman:
+    enabled: true
+    data:
+      subuid: |
+        vscode:1:65535
+      subgid: |
+        vscode:1:65535
+      containers.conf: |
+        [engine]
+        cgroup_manager = "cgroupfs"
+
+        [containers]
+        # The pod's /sys/fs/cgroup is read-only, so do not try to create
+        # per-container cgroups.
+        cgroups = "disabled"
+      storage.conf: |
+        [storage]
+        driver = "overlay"
+        graphroot = "/home/vscode/.local/share/containers/storage"
+        runroot = "/run/user/1000/containers"
+
+        [storage.options.overlay]
+        # The home PVC is ZFS. Native rootless overlay is rejected there and
+        # /dev/fuse is not available, so use a mount helper that calls the
+        # kernel overlay mount directly.
+        mount_program = "/opt/podman/overlayzfsmount"
+        mountopt = "nodev"
+      overlayzfsmount: |
+        #!/bin/sh
+        LIBMOUNT_FORCE_MOUNT2=always exec /bin/mount -t overlay overlay "$@"
 
 persistence:
   home:
@@ -78,3 +120,35 @@ persistence:
     type: emptyDir
     mountPath: /var/tmp
     targetSelectAll: true
+  # Podman's config files, subuid/subgid, and overlay mount helper. The
+  # directory mount also lets the helper remain executable on the read-only
+  # root filesystem.
+  podman:
+    enabled: true
+    type: configmap
+    objectName: podman
+    mountPath: /opt/podman
+    defaultMode: "0755"
+    targetSelector:
+      main:
+        main: {}
+  subuid:
+    enabled: true
+    type: configmap
+    objectName: podman
+    mountPath: /etc/subuid
+    subPath: subuid
+    defaultMode: "0644"
+    targetSelector:
+      main:
+        main: {}
+  subgid:
+    enabled: true
+    type: configmap
+    objectName: podman
+    mountPath: /etc/subgid
+    subPath: subgid
+    defaultMode: "0644"
+    targetSelector:
+      main:
+        main: {}
