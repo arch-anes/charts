@@ -32,6 +32,8 @@ workload:
           env:
             OPENCODE_SERVER_USERNAME: opencode
             OPENCODE_SERVER_PASSWORD: ""
+            CONTAINERS_CONF: /opt/podman/containers.conf
+            CONTAINERS_STORAGE_CONF: /opt/podman/storage.conf
           args:
             - serve
             - --hostname
@@ -58,11 +60,39 @@ securityContext:
         - SETFCAP
         - SETUID
         - SETGID
+        - DAC_OVERRIDE
 
 podOptions:
   # Run the pod in its own user namespace so that any privilege it does have
   # is scoped to the pod instead of the host user namespace.
   hostUsers: false
+
+configmap:
+  podman:
+    enabled: true
+    data:
+      subuid: |
+        vscode:1:65535
+      subgid: |
+        vscode:1:65535
+      containers.conf: |
+        [engine]
+        cgroup_manager = "cgroupfs"
+
+        [containers]
+        cgroups = "disabled"
+      storage.conf: |
+        [storage]
+        driver = "overlay"
+        graphroot = "/home/vscode/.local/share/containers/storage"
+        runroot = "/run/user/1000/containers"
+
+        [storage.options.overlay]
+        mount_program = "/opt/podman/overlayzfsmount"
+        mountopt = "nodev"
+      overlayzfsmount: |
+        #!/bin/sh
+        LIBMOUNT_FORCE_MOUNT2=always exec /bin/mount -t overlay overlay "$@"
 
 persistence:
   home:
@@ -78,3 +108,32 @@ persistence:
     type: emptyDir
     mountPath: /var/tmp
     targetSelectAll: true
+  podman:
+    enabled: true
+    type: configmap
+    objectName: podman
+    mountPath: /opt/podman
+    defaultMode: "0755"
+    targetSelector:
+      main:
+        main: {}
+  subuid:
+    enabled: true
+    type: configmap
+    objectName: podman
+    mountPath: /etc/subuid
+    subPath: subuid
+    defaultMode: "0644"
+    targetSelector:
+      main:
+        main: {}
+  subgid:
+    enabled: true
+    type: configmap
+    objectName: podman
+    mountPath: /etc/subgid
+    subPath: subgid
+    defaultMode: "0644"
+    targetSelector:
+      main:
+        main: {}
