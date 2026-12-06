@@ -61,6 +61,13 @@ securityContext:
         - SETUID
         - SETGID
         - DAC_OVERRIDE
+        - CHOWN
+        - FOWNER
+        - FSETID
+        - SETPCAP
+        - KILL
+        - NET_BIND_SERVICE
+        - NET_RAW
 
 podOptions:
   # Run the pod in its own user namespace so that any privilege it does have
@@ -71,18 +78,13 @@ configmap:
   podman:
     enabled: true
     data:
-      subuid: |
-        vscode:1:999
-        vscode:1001:64535
-      subgid: |
-        vscode:1:999
-        vscode:1001:64535
       containers.conf: |
         [engine]
         cgroup_manager = "cgroupfs"
 
         [containers]
         cgroups = "disabled"
+        default_network = "host"
       storage.conf: |
         [storage]
         driver = "overlay"
@@ -119,23 +121,4 @@ persistence:
     targetSelector:
       main:
         main: {}
-  subuid:
-    enabled: true
-    type: configmap
-    objectName: podman
-    mountPath: /etc/subuid
-    subPath: subuid
-    defaultMode: "0644"
-    targetSelector:
-      main:
-        main: {}
-  subgid:
-    enabled: true
-    type: configmap
-    objectName: podman
-    mountPath: /etc/subgid
-    subPath: subgid
-    defaultMode: "0644"
-    targetSelector:
-      main:
-        main: {}
+
