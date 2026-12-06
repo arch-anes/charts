@@ -1,0 +1,7 @@
+Podman is available as root in the pod's user namespace.
+
+Run a container:
+  sudo -E podman run --rm --network=host IMAGE
+
+Build an image:
+  sudo -E podman build --network=host .
