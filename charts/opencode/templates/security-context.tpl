@@ -9,7 +9,8 @@ readOnlyRootFilesystem: {{ $secContext.readOnlyRootFilesystem }}
 allowPrivilegeEscalation: {{ $secContext.allowPrivilegeEscalation }}
 privileged: {{ $secContext.privileged }}
 appArmorProfile:
-  type: Unconfined
+  type: Localhost
+  localhostProfile: opencode-podman
 procMount: Unmasked
 seccompProfile:
   type: {{ $secContext.seccompProfile.type }}

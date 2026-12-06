@@ -72,9 +72,11 @@ configmap:
     enabled: true
     data:
       subuid: |
-        vscode:1:65535
+        vscode:1:999
+        vscode:1001:64535
       subgid: |
-        vscode:1:65535
+        vscode:1:999
+        vscode:1001:64535
       containers.conf: |
         [engine]
         cgroup_manager = "cgroupfs"
