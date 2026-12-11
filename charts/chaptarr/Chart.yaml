@@ -2,11 +2,11 @@ apiVersion: v2
 name: chaptarr
 description: An audiobook and eBook collection manager
 type: application
-version: 0.2.0
+version: 0.2.1
 appVersion: 0.9.1001 # renovate: image=chaptarr/chaptarr
 dependencies:
   - name: common
-    version: 32.12.0
+    version: 32.12.1
     repository: oci://oci.trueforge.org/truecharts
     condition: ""
     alias: ""
