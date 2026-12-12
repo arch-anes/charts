@@ -47,6 +47,7 @@
   ],
   "packageRules": [
     {
+      "description": "Group each chart's updates and use conventional commits scoped to the chart.",
       "matchManagers": [
         "helmv3",
         "helm-values",
@@ -56,7 +57,17 @@
         "charts/**"
       ],
       "groupName": "{{parentDir}}",
-      "groupSlug": "chart-{{parentDir}}"
+      "groupSlug": "chart-{{parentDir}}",
+      "group": {
+        "commitMessageTopic": "{{newVersion}}"
+      },
+      "semanticCommits": "enabled",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "{{parentDir}}",
+      "commitMessageAction": "bump to version",
+      "commitMessageTopic": "{{newVersion}}",
+      "commitMessageExtra": "",
+      "prTitleStrict": true
     },
     {
       "matchPackageNames": [
