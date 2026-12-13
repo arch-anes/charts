@@ -52,9 +52,6 @@ workload:
     podSpec:
       containers:
         main:
-          args:
-            - -config
-            - /config/go2rtc.yaml
           probes:
             liveness:
               enabled: true
