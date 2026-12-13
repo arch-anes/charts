@@ -44,6 +44,15 @@ persistence:
     hostPath: /dev/zfs
     mountPath: /dev/zfs
     readOnly: true
+  # The pdf/zfs_exporter image has no ZFS utilities of its own; it chroots
+  # into the host root and runs the host's zpool/zfs.
+  hostroot:
+    enabled: true
+    type: hostPath
+    hostPath: /
+    mountPath: /host
+    readOnly: true
+    mountPropagation: HostToContainer
 
 metrics:
   main:
