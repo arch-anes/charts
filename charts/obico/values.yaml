@@ -14,7 +14,7 @@ mlImage:
   tag: "2026.12.5@sha256:4932349fa2dfd11dfe58ade46b868eaf851242095980c1d5e2d450029bf7815e"
   pullPolicy: IfNotPresent
 
-mlGpuImage:
+mlCudaImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-gpu
   tag: "2026.12.5@sha256:ac7a583d46a652b4d9a377d8abf2c32dec6d4a630b43a0bb07642f525ed41505"
   pullPolicy: IfNotPresent
@@ -57,7 +57,7 @@ obico:
 mlApi:
   # -- Deploy the bundled ML inference API.
   enabled: true
-  # -- ML image: mlImage (CPU), mlGpuImage (CUDA) or mlIntelImage (OpenVINO).
+  # -- ML image: mlImage (CPU), mlCudaImage (CUDA) or mlIntelImage (OpenVINO).
   imageSelector: mlImage
   # -- External ML API URL, used when enabled is false.
   externalHost: ""

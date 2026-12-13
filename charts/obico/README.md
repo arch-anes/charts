@@ -98,7 +98,7 @@ yourself, or `storageClass` to override the cluster default.
 The chart provides three digest-pinned ML image selectors:
 
 - `mlImage` — CPU (default)
-- `mlGpuImage` — NVIDIA CUDA
+- `mlCudaImage` — NVIDIA CUDA
 - `mlIntelImage` — Intel OpenVINO
 
 Set `mlApi.imageSelector` to choose one. The chart does not request accelerator
@@ -108,7 +108,7 @@ resources for you.
 
 ```yaml
 mlApi:
-  imageSelector: mlGpuImage
+  imageSelector: mlCudaImage
 workload:
   ml:
     podSpec:
