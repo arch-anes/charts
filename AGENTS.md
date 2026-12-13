@@ -9,8 +9,10 @@ A small catalog of Helm charts. Every directory under `charts/` is an applicatio
 | Path | Contents |
 | --- | --- |
 | `charts/<chart>/` | Application charts, flat: there are no `stable`/`incubator` trains and no library chart here. |
-| `.woodpecker/release-helm-charts.yml` | CI: packages every chart and publishes it to `gh-pages` on a push to `main`. |
+| `.woodpecker/release-helm-charts.yml` | CI: packages every chart and publishes it to `oci://ghcr.io/arch-anes/charts` on a push to `main`. |
 | `renovate.json` | Renovate: image tags/digests, `common` dependency and `values.schema.json` schema references. |
+
+Every `Chart.yaml` sets `annotations.org.opencontainers.image.source` to this repository so GHCR links new packages to it.
 
 ## Required: load the upstream TrueCharts instructions
 

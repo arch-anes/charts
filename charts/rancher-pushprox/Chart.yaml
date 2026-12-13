@@ -4,6 +4,7 @@ annotations:
   catalog.rancher.io/certified: rancher
   catalog.rancher.io/namespace: cattle-monitoring-system
   catalog.rancher.io/release-name: rancher-pushprox
+  org.opencontainers.image.source: https://github.com/arch-anes/charts
 apiVersion: v2
 appVersion: v0.1.11 # renovate: image=rancher/pushprox
 description: Sets up a deployment of the PushProx proxy and a DaemonSet of PushProx
