@@ -2,8 +2,8 @@ apiVersion: v2
 name: zfs-exporter
 description: A Helm chart for zfs_exporter based on trueforge common library
 type: application
-version: 1.1.0
-appVersion: 2.5.2 # renovate: image=ghcr.io/arch-anes/zfs-exporter
+version: 1.1.1
+appVersion: v2.5.2 # renovate: image=ghcr.io/pdf/zfs_exporter
 dependencies:
   - name: common
     version: 32.12.1
