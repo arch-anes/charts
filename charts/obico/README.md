@@ -10,7 +10,7 @@ The chart deploys the same services as Obico's
 | --- | --- | --- |
 | web | `ghcr.io/thespaghettidetective/obico-web` | Django API, web UI and websockets (Daphne) |
 | tasks | `ghcr.io/thespaghettidetective/obico-web` | Celery worker and beat scheduler, same pod as web |
-| ml | `ghcr.io/thespaghettidetective/obico-ml-api-cpu` | AI print-failure detection |
+| ml | CPU, CUDA or Intel OpenVINO image | AI print-failure detection |
 | postgresql | common dependency | Obico database |
 | valkey | common dependency | Celery broker, Django Channels and cache |
 
@@ -93,10 +93,12 @@ set when `obico.csrfTrustedOrigins` is non-empty.
 Use `persistence.<volume>.existingClaim` to mount a volume you provisioned
 yourself, or `storageClass` to override the cluster default.
 
-## GPU inference
+## Accelerated inference
 
-The ML API runs on the CPU image. To use the CUDA image, override `mlImage`,
-request a GPU and schedule the pod on a GPU node:
+The ML API runs on the CPU image by default. To use an accelerator, override
+`mlImage`; the chart does not request accelerator resources for you.
+
+### NVIDIA CUDA
 
 ```yaml
 mlImage:
@@ -116,8 +118,34 @@ podOptions:
     nvidia.com/gpu.present: "true"
 ```
 
-The chart does not request a GPU by default. This requires the NVIDIA device
-plugin, and the CUDA image is amd64-only.
+This requires the NVIDIA device plugin. The CUDA image is amd64-only.
+
+### Intel OpenVINO
+
+```yaml
+mlImage:
+  repository: ghcr.io/thespaghettidetective/obico-ml-api-intel
+  tag: "sha-933a685@sha256:50fb79277847dfae58a30be3823107aee77790859f0aa3a227ab515b07245644"
+workload:
+  ml:
+    podSpec:
+      containers:
+        ml:
+          env:
+            ML_API_GPU_PROVIDER: OpenVINOExecutionProvider
+            ML_API_OPENVINO_DEVICE: GPU
+          resources:
+            limits:
+              gpu.intel.com/i915: 1
+podOptions:
+  nodeSelector:
+    kubernetes.io/arch: amd64
+```
+
+This requires an Intel GPU device plugin and a supported Intel kernel driver.
+The resource name depends on the plugin (`gpu.intel.com/i915` or
+`gpu.intel.com/xe`). The OpenVINO image falls back to its CPU provider when GPU
+initialization fails.
 
 To disable the bundled ML API entirely, set `mlApi.enabled: false` and point
 `mlApi.externalHost` at another instance. Obico still calls the ML API for

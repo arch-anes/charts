@@ -8,6 +8,8 @@ image:
   tag: "2026.12.5@sha256:3764007b4fded7dd598f05731385d73da4659aef66f1477d0d67c7e62c385e4b"
   pullPolicy: IfNotPresent
 
+# CPU inference image. For CUDA override repository/tag with obico-ml-api-gpu;
+# for Intel/OpenVINO use obico-ml-api-intel and add the provider envs.
 mlImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-cpu
   tag: "2026.12.5@sha256:4932349fa2dfd11dfe58ade46b868eaf851242095980c1d5e2d450029bf7815e"
