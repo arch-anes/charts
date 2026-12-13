@@ -10,13 +10,13 @@ The chart deploys the same services as Obico's
 | --- | --- | --- |
 | web | `ghcr.io/thespaghettidetective/obico-web` | Django API, web UI and websockets (Daphne) |
 | tasks | `ghcr.io/thespaghettidetective/obico-web` | Celery worker and beat scheduler, same pod as web |
-| ml | `ghcr.io/thespaghettidetective/obico-ml-api-cpu` (or `-gpu`) | AI print-failure detection |
+| ml | `ghcr.io/thespaghettidetective/obico-ml-api-cpu` | AI print-failure detection |
 | postgresql | common dependency | Obico database |
 | valkey | common dependency | Celery broker, Django Channels and cache |
 
 Unlike the Compose stack, which builds the images from source, this chart
-consumes the prebuilt images published by the upstream `build-images.yaml`
-workflow. The default tag is the chart's `appVersion`.
+consumes prebuilt images published by the upstream `build-images.yaml`
+workflow. Images are pinned by digest.
 
 ## Installing
 
@@ -29,33 +29,24 @@ helm install obico arch-anes/obico
 Or from a checkout of this repository:
 
 ```bash
-helm dependency update charts/obico
+helm dependency build charts/obico
 helm install obico charts/obico
 ```
 
-## Generated credentials
+## Credentials
 
-The chart reuses the live Secrets on `helm install`/`upgrade`, so the Django
-key and the PostgreSQL/Valkey passwords stay stable across upgrades. Render-only
-paths (`helm template`, `--dry-run`, `helm diff`, ArgoCD) cannot read the
-cluster and generate new values on every render. For GitOps, set them
-explicitly:
+The chart ships visible placeholders. Replace them before the first start:
 
-```yaml
-obico:
-  secretKey: "your-long-random-string"
-dependencies:
-  postgresql:
-    depconfig:
-      password: "your-postgres-password"
-  valkey:
-    depconfig:
-      password: "your-valkey-password"
-```
+- `secret.obico.data.DJANGO_SECRET_KEY` defaults to `PLACEHOLDERDJANGOSECRETKEY`.
+- `dependencies.postgresql.depconfig.password` and
+  `dependencies.valkey.depconfig.password` default to `PLACEHOLDERPASSWORD`.
 
-The PostgreSQL volume is retained on uninstall, but its credential Secret is
-not. Set explicit dependency passwords before reinstalling over retained data,
-otherwise the new credentials will not match the existing database.
+Changing the dependency passwords after the first start does not change the
+passwords already stored in PostgreSQL or Valkey.
+
+PostgreSQL uses the `common` default, which requires the CloudNativePG
+operator. Set `dependencies.postgresql.mode: standalone` to deploy a plain
+PostgreSQL server instead.
 
 The Compose entrypoint also runs `python manage.py resign_media_urls
 --once-per-key`. This chart omits it because the command writes its marker file
@@ -92,29 +83,27 @@ set when `obico.csrfTrustedOrigins` is non-empty.
 
 ## Persistence
 
-Four ReadWriteOnce volumes are used:
-
-* `data` (1 GiB) — Celery beat schedule.
-* `media` (10 GiB) — generated static assets and user media. It is mounted at
+- `data` (1 GiB) — Celery beat schedule.
+- `media` (10 GiB) — generated static assets and user media. It is mounted at
   `/app/static_build`, which contains both Django's `STATIC_ROOT` and
   `MEDIA_ROOT` (`/app/static_build/media`).
-* `postgresql-data` (10 GiB) — database; retained on uninstall.
-* `valkey-data` (1 GiB) — broker data.
+- `valkey-data` (1 GiB) — broker data.
+- PostgreSQL data is managed by CloudNativePG in the default operator mode.
 
 Use `persistence.<volume>.existingClaim` to mount a volume you provisioned
-yourself, or `storageClass` to override the cluster default. The PostgreSQL and
-Valkey volumes are configured under `dependencies.postgresql.persistence` and
-`dependencies.valkey.persistence`.
+yourself, or `storageClass` to override the cluster default.
 
 ## GPU inference
 
-The ML API runs on the CPU by default. To use the CUDA image:
+The ML API runs on the CPU image. To use the CUDA image, override `mlImage`,
+request a GPU and schedule the pod on a GPU node:
 
 ```yaml
-mlApi:
-  gpu: true
+mlImage:
+  repository: ghcr.io/thespaghettidetective/obico-ml-api-gpu
+  tag: "2026.12.5@sha256:ac7a583d46a652b4d9a377d8abf2c32dec6d4a630b43a0bb07642f525ed41505"
 workload:
-  mlgpu:
+  ml:
     podSpec:
       containers:
         ml:
@@ -127,8 +116,8 @@ podOptions:
     nvidia.com/gpu.present: "true"
 ```
 
-The chart only selects the CUDA image; it does not request a GPU for you.
-This requires the NVIDIA device plugin. The GPU image is amd64-only.
+The chart does not request a GPU by default. This requires the NVIDIA device
+plugin, and the CUDA image is amd64-only.
 
 To disable the bundled ML API entirely, set `mlApi.enabled: false` and point
 `mlApi.externalHost` at another instance. Obico still calls the ML API for
@@ -144,12 +133,10 @@ media volume; the Celery worker also assumes a single beat scheduler.
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `obico.secretKey` | `""` | Stable Django `SECRET_KEY` |
 | `obico.siteUsesHttps` | `false` | Site is served over HTTPS |
 | `obico.csrfTrustedOrigins` | `[]` | CSRF trusted origins |
 | `obico.accountAllowSignUp` | `false` | Allow public sign-ups |
 | `mlApi.enabled` | `true` | Deploy the bundled ML API |
-| `mlApi.gpu` | `false` | Use the CUDA ML image |
 | `mlApi.externalHost` | `""` | External ML API URL when disabled |
 | `persistence.data.size` | `1Gi` | Celery beat volume |
 | `persistence.media.size` | `10Gi` | Static assets and media volume |
@@ -157,8 +144,7 @@ media volume; the Celery worker also assumes a single beat scheduler.
 Add any other non-default environment variable under `configmap.obico.data`
 (secret values under `secret.obico.data`); every web-image container loads both
 with `envFrom`. ML-specific variables go under
-`workload.ml.podSpec.containers.ml.env` (CPU) or
-`workload.mlgpu.podSpec.containers.ml.env` (GPU).
+`workload.ml.podSpec.containers.ml.env`.
 
 Optional Compose integrations (SMTP, Twilio, Slack, Telegram, Sentry,
 Pushover, LLM/VLM) are intentionally not mirrored as values; add only the
