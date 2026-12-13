@@ -61,14 +61,6 @@ mlApi:
   imageSelector: mlImage
   # -- External ML API URL, used when enabled is false.
   externalHost: ""
-  # -- Gunicorn command; the timeout covers model load on slow boards.
-  command: &mlCommand
-    - gunicorn
-    - --bind=0.0.0.0:3333
-    - --workers=1
-    - --timeout=120
-    - --access-logfile=-
-    - wsgi
 
 # The dependency passwords default to PLACEHOLDERPASSWORD. Override both before
 # the first start; changing them later does not change an existing database.
@@ -83,33 +75,6 @@ dependencies:
     persistence:
       data:
         size: 1Gi
-
-web:
-  # -- Daphne ASGI server command.
-  command: &webCommand
-    - daphne
-    - -b
-    - 0.0.0.0
-    - -p
-    - "3334"
-    - config.routing:application
-
-tasks:
-  # -- Celery worker command with the embedded beat scheduler.
-  command: &tasksCommand
-    - celery
-    - -A
-    - config
-    - worker
-    - --beat
-    - --schedule
-    - /data/celerybeat-schedule
-    - -l
-    - info
-    - -c
-    - "2"
-    - -Q
-    - realtime,celery
 
 service:
   main:
@@ -215,7 +180,13 @@ workload:
           enabled: true
           primary: true
           imageSelector: image
-          command: *webCommand
+          command:
+            - daphne
+            - -b
+            - 0.0.0.0
+            - -p
+            - "3334"
+            - config.routing:application
           envFrom: *obicoEnvFrom
           env: *obicoEnv
           probes:
@@ -250,7 +221,20 @@ workload:
         tasks:
           enabled: true
           imageSelector: image
-          command: *tasksCommand
+          command:
+            - celery
+            - -A
+            - config
+            - worker
+            - --beat
+            - --schedule
+            - /data/celerybeat-schedule
+            - -l
+            - info
+            - -c
+            - "2"
+            - -Q
+            - realtime,celery
           envFrom: *obicoEnvFrom
           env: *obicoEnv
           probes:
@@ -297,10 +281,13 @@ workload:
           enabled: true
           primary: true
           imageSelector: '{{ .Values.mlApi.imageSelector }}'
-          command: *mlCommand
-          env:
-            FLASK_APP: server.py
-            DEBUG: "True"
+          # args, not command, so the NVIDIA entrypoint of the CUDA image runs.
+          args:
+            - gunicorn
+            - --bind=0.0.0.0:3333
+            - --workers=1
+            - --timeout=120
+            - wsgi
           probes:
             liveness:
               enabled: true
