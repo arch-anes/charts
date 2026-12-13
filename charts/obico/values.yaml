@@ -50,8 +50,6 @@ persistence:
   # Generated static assets and user media (STATIC_ROOT and MEDIA_ROOT).
   media:
     enabled: true
-    size: 10Gi
-    retain: true
     mountPath: /app/static_build
     targetSelector:
       main:
@@ -100,7 +98,8 @@ workload:
             # Liveness is a socket check; /hc/ checks the database and Valkey.
             liveness:
               enabled: true
-              type: tcp
+              type: http
+              path: /hc/
               port: 3334
             readiness:
               enabled: true
@@ -109,7 +108,8 @@ workload:
               port: 3334
             startup:
               enabled: true
-              type: tcp
+              type: http
+              path: /hc/
               port: 3334
         tasks:
           enabled: true
@@ -200,7 +200,6 @@ workload:
           enabled: true
           primary: true
           imageSelector: mlImage
-          # args, not command, so the NVIDIA entrypoint of the CUDA image runs.
           args:
             - gunicorn
             - --bind=0.0.0.0:3333
@@ -210,7 +209,8 @@ workload:
           probes:
             liveness:
               enabled: true
-              type: tcp
+              type: http
+              path: /hc/
               port: 3333
             readiness:
               enabled: true
@@ -219,7 +219,8 @@ workload:
               port: 3333
             startup:
               enabled: true
-              type: tcp
+              type: http
+              path: /hc/
               port: 3333
           # The inference images expect root for their model/runtime caches.
           securityContext:

@@ -91,7 +91,7 @@ both containers when sign-ups should be open.
 
 ## Persistence
 
-- `media` (10 GiB) — generated static assets and user media. It is mounted at
+- `media` — generated static assets and user media. It is mounted at
   `/app/static_build`, which contains both Django's `STATIC_ROOT` and
   `MEDIA_ROOT` (`/app/static_build/media`).
 - `valkey-data` (1 GiB) — broker data.
@@ -169,7 +169,6 @@ media volume; the Celery worker also assumes a single beat scheduler.
 | `mlImage` | pinned CPU image | Default ML image |
 | `mlCudaImage` | pinned CUDA image | Optional CUDA ML image |
 | `mlIntelImage` | pinned OpenVINO image | Optional Intel ML image |
-| `persistence.media.size` | `10Gi` | Static assets and media volume |
 
 Add other environment variables directly to
 `workload.main.podSpec.containers.main.env` and
