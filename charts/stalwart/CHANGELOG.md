@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0
+
+- Sync with the wrenix-helm-charts `stalwart-mail` chart 3.1.3:
+  - Drop the bundled NATS dependency and the `nats.*` values. The chart no
+    longer supports the NATS coordinator setup.
+  - Remove `ordinals.start: 1` from the StatefulSet, so pods are numbered from
+    zero again. Existing releases may need to be recreated.
+
 ## 2.4.1
 
 - Send a non-loopback `X-Forwarded-For` value from the liveness, readiness and
