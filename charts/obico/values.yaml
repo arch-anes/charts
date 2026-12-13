@@ -1,0 +1,462 @@
+# Obico is a multi-service Django stack: a Daphne web server, a Celery worker
+# with beat and an ML inference API. The web server and Celery worker share one
+# pod.
+
+# Image definitions
+image:
+  repository: ghcr.io/thespaghettidetective/obico-web
+  tag: "{{ .Chart.AppVersion }}"
+  pullPolicy: IfNotPresent
+
+# CPU ML inference image (the default)
+mlImage:
+  repository: ghcr.io/thespaghettidetective/obico-ml-api-cpu
+  tag: "{{ .Chart.AppVersion }}"
+  pullPolicy: IfNotPresent
+
+# CUDA ML inference image, used when mlApi.gpu is true
+mlGpuImage:
+  repository: ghcr.io/thespaghettidetective/obico-ml-api-gpu
+  tag: "{{ .Chart.AppVersion }}"
+  pullPolicy: IfNotPresent
+
+# Environment loaded by the web image containers.
+x-obico-env-from: &obicoEnvFrom
+  - configMapRef:
+      name: obico
+      expandObjectName: true
+  - secretRef:
+      name: obico
+      expandObjectName: true
+
+x-obico-init-resources: &obicoInitResources
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+obico:
+  # -- Stable Django SECRET_KEY. When empty, the live Secret is reused on
+  # install/upgrade; render-only paths generate a new key every time.
+  secretKey: ""
+  # -- Set when the site is served over HTTPS.
+  siteUsesHttps: false
+  # -- Django CSRF trusted origins, e.g. ["https://obico.example.com"].
+  csrfTrustedOrigins: []
+  # -- Allow new users to sign up.
+  accountAllowSignUp: false
+
+# -- ML inference API (AI print-failure detection).
+mlApi:
+  # -- Deploy the bundled ML inference API.
+  enabled: true
+  # -- Use the CUDA image and request a GPU.
+  gpu: false
+  # -- External ML API URL, used when enabled is false.
+  externalHost: ""
+  # -- Number of ML API replicas.
+  replicaCount: 1
+  # -- Gunicorn command; the timeout covers model load on slow boards.
+  command: &mlCommand
+    - gunicorn
+    - --bind=0.0.0.0:3333
+    - --workers=1
+    - --timeout=120
+    - --access-logfile=-
+    - wsgi
+  resources: &mlResources
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+  gpuResources: &mlGpuResources
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+      nvidia.com/gpu: 1
+
+# PostgreSQL and Valkey are provided by the common library. Their passwords are
+# generated on install and reused from the live credential Secrets on upgrade;
+# set explicit passwords for GitOps render-only paths.
+dependencies:
+  postgresql:
+    enabled: true
+    # Standalone keeps the chart self-contained; switch to operator for CNPG.
+    mode: standalone
+    depconfig:
+      password: '{{ $s := lookup "v1" "Secret" .Release.Namespace (printf "%s-postgresqlcreds" .Release.Name) }}{{ if and $s $s.data (index $s.data "postgresql-password") }}{{ index $s.data "postgresql-password" | b64dec }}{{ else }}{{ randAlphaNum 32 }}{{ end }}'
+      postgresqlUsername: obico
+      postgresqlDatabase: obico
+    persistence:
+      data:
+        size: 10Gi
+        retain: true
+  valkey:
+    enabled: true
+    depconfig:
+      password: '{{ $s := lookup "v1" "Secret" .Release.Namespace (printf "%s-valkeycreds" .Release.Name) }}{{ if and $s $s.data (index $s.data "valkey-password") }}{{ index $s.data "valkey-password" | b64dec }}{{ else }}{{ randAlphaNum 32 }}{{ end }}'
+    persistence:
+      data:
+        size: 1Gi
+
+web:
+  # -- Daphne ASGI server command.
+  command: &webCommand
+    - daphne
+    - -b
+    - 0.0.0.0
+    - -p
+    - "3334"
+    - config.routing:application
+  resources: &webResources
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+tasks:
+  # -- Celery worker command with the embedded beat scheduler.
+  command: &tasksCommand
+    - celery
+    - -A
+    - config
+    - worker
+    - --beat
+    - --schedule
+    - /data/celerybeat-schedule
+    - -l
+    - info
+    - -c
+    - "2"
+    - -Q
+    - realtime,celery
+  # The timelapse task runs ffmpeg; keep headroom above the encode peak.
+  resources: &tasksResources
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+
+service:
+  main:
+    enabled: true
+    primary: true
+    type: ClusterIP
+    ports:
+      main:
+        enabled: true
+        primary: true
+        port: 3334
+        targetPort: 3334
+        protocol: http
+  ml:
+    enabled: '{{ and .Values.mlApi.enabled (not .Values.mlApi.gpu) }}'
+    type: ClusterIP
+    targetSelector: ml
+    ports:
+      ml:
+        enabled: true
+        port: 3333
+        targetPort: 3333
+        protocol: http
+  mlgpu:
+    enabled: '{{ and .Values.mlApi.enabled .Values.mlApi.gpu }}'
+    type: ClusterIP
+    targetSelector: mlgpu
+    ports:
+      ml:
+        enabled: true
+        port: 3333
+        targetPort: 3333
+        protocol: http
+
+ingress:
+  main:
+    enabled: false
+    primary: true
+    ingressClassName: ""
+    annotations: {}
+    hosts: []
+    #  - host: obico.example.com
+    #    paths:
+    #      - path: /
+    #        pathType: Prefix
+    tls: []
+    #  - secretName: obico-tls
+    #    hosts:
+    #      - obico.example.com
+
+persistence:
+  # Celery beat schedule.
+  data:
+    enabled: true
+    type: pvc
+    size: 1Gi
+    retain: true
+    mountPath: /data
+    targetSelector:
+      main:
+        tasks: {}
+  # Generated static assets and user media (STATIC_ROOT and MEDIA_ROOT).
+  media:
+    enabled: true
+    type: pvc
+    size: 10Gi
+    retain: true
+    mountPath: /app/static_build
+    targetSelector:
+      main:
+        main: {}
+        tasks: {}
+        collectstatic: {}
+
+securityContext:
+  container:
+    runAsUser: 65534
+    runAsGroup: 65534
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+  pod:
+    fsGroup: 65534
+    fsGroupChangePolicy: OnRootMismatch
+
+notes:
+  custom: |
+    ## Obico
+
+    Open the web UI and create the first account to finish the setup.
+
+    PostgreSQL and Valkey are deployed by this chart. Set `obico.secretKey` and
+    the dependency passwords to stable values for GitOps.
+
+    {{ include "tc.v1.common.lib.chart.externalUrls" . }}
+
+podOptions:
+  # The Obico web and CPU ML images are multi-arch; the GPU image is amd64.
+  nodeSelector:
+    kubernetes.io/arch: ""
+  defaultAffinity: false
+
+workload:
+  main:
+    enabled: true
+    primary: true
+    type: Deployment
+    replicas: 1
+    strategy: Recreate
+    podSpec:
+      containers:
+        main:
+          enabled: true
+          primary: true
+          imageSelector: image
+          command: *webCommand
+          envFrom: *obicoEnvFrom
+          probes:
+            # Liveness is a socket check; /hc/ checks the database and Valkey.
+            liveness:
+              enabled: true
+              type: tcp
+              port: 3334
+              spec:
+                initialDelaySeconds: 60
+                periodSeconds: 30
+                timeoutSeconds: 5
+                failureThreshold: 6
+            readiness:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3334
+              spec:
+                initialDelaySeconds: 20
+                periodSeconds: 10
+                timeoutSeconds: 5
+                failureThreshold: 6
+            startup:
+              enabled: true
+              type: tcp
+              port: 3334
+              spec:
+                initialDelaySeconds: 10
+                periodSeconds: 10
+                failureThreshold: 30
+          resources: *webResources
+        tasks:
+          enabled: true
+          imageSelector: image
+          command: *tasksCommand
+          envFrom: *obicoEnvFrom
+          probes:
+            liveness:
+              enabled: false
+            readiness:
+              enabled: false
+            startup:
+              enabled: false
+          resources: *tasksResources
+      initContainers:
+        collectstatic:
+          enabled: true
+          type: init
+          imageSelector: image
+          command:
+            - python
+            - manage.py
+            - collectstatic
+            - -v
+            - "2"
+            - --noinput
+          envFrom: *obicoEnvFrom
+          resources: *obicoInitResources
+        migrate:
+          enabled: true
+          type: init
+          imageSelector: image
+          command:
+            - python
+            - manage.py
+            - migrate
+            - --noinput
+          envFrom: *obicoEnvFrom
+          resources: *obicoInitResources
+
+  ml:
+    enabled: '{{ and .Values.mlApi.enabled (not .Values.mlApi.gpu) }}'
+    primary: false
+    type: Deployment
+    replicas: '{{ .Values.mlApi.replicaCount }}'
+    dbWait: false
+    podSpec:
+      containers:
+        ml:
+          enabled: true
+          primary: true
+          imageSelector: mlImage
+          command: *mlCommand
+          env:
+            FLASK_APP: server.py
+            DEBUG: "True"
+          probes:
+            liveness:
+              enabled: true
+              type: tcp
+              port: 3333
+              spec:
+                initialDelaySeconds: 30
+                periodSeconds: 30
+                timeoutSeconds: 5
+                failureThreshold: 6
+            readiness:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3333
+              spec:
+                initialDelaySeconds: 15
+                periodSeconds: 10
+                timeoutSeconds: 5
+                failureThreshold: 6
+            startup:
+              enabled: true
+              type: tcp
+              port: 3333
+              spec:
+                initialDelaySeconds: 10
+                periodSeconds: 10
+                failureThreshold: 30
+          resources: *mlResources
+          # The inference images expect root for their model/runtime caches.
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            readOnlyRootFilesystem: false
+
+  mlgpu:
+    enabled: '{{ and .Values.mlApi.enabled .Values.mlApi.gpu }}'
+    primary: false
+    type: Deployment
+    replicas: '{{ .Values.mlApi.replicaCount }}'
+    dbWait: false
+    podSpec:
+      # The CUDA inference image is published for amd64 only.
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      containers:
+        ml:
+          enabled: true
+          primary: true
+          imageSelector: mlGpuImage
+          command: *mlCommand
+          env:
+            FLASK_APP: server.py
+            DEBUG: "True"
+          probes:
+            liveness:
+              enabled: true
+              type: tcp
+              port: 3333
+              spec:
+                initialDelaySeconds: 30
+                periodSeconds: 30
+                timeoutSeconds: 5
+                failureThreshold: 6
+            readiness:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3333
+              spec:
+                initialDelaySeconds: 15
+                periodSeconds: 10
+                timeoutSeconds: 5
+                failureThreshold: 6
+            startup:
+              enabled: true
+              type: tcp
+              port: 3333
+              spec:
+                initialDelaySeconds: 10
+                periodSeconds: 10
+                failureThreshold: 30
+          resources: *mlGpuResources
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            readOnlyRootFilesystem: false
+
+configmap:
+  obico:
+    enabled: true
+    expandObjectName: true
+    # Optional variables left at their defaults are omitted from the pod env.
+    dropEmptyKeys: true
+    data:
+      SITE_USES_HTTPS: '{{ ternary "true" "" .Values.obico.siteUsesHttps }}'
+      CSRF_TRUSTED_ORIGINS: '{{ if .Values.obico.csrfTrustedOrigins }}{{ toJson .Values.obico.csrfTrustedOrigins }}{{ end }}'
+      ACCOUNT_ALLOW_SIGN_UP: '{{ ternary "true" "" .Values.obico.accountAllowSignUp }}'
+      INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
+      ML_API_HOST: '{{ if not .Values.mlApi.enabled }}{{ .Values.mlApi.externalHost }}{{ else if .Values.mlApi.gpu }}http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-mlgpu:3333{{ else }}http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333{{ end }}'
+
+secret:
+  obico:
+    enabled: true
+    expandObjectName: true
+    data:
+      DJANGO_SECRET_KEY: '{{ if .Values.obico.secretKey }}{{ .Values.obico.secretKey }}{{ else }}{{ $s := lookup "v1" "Secret" .Release.Namespace (printf "%s-obico" (include "tc.v1.common.lib.chart.names.fullname" .)) }}{{ if and $s $s.data (index $s.data "DJANGO_SECRET_KEY") }}{{ index $s.data "DJANGO_SECRET_KEY" | b64dec }}{{ else }}{{ randAlphaNum 50 }}{{ end }}{{ end }}'
+      DATABASE_URL: '{{ .Values.dependencies.postgresql.depconfig.creds.complete | trimAll "\"" }}'
+      REDIS_URL: '{{ .Values.dependencies.valkey.depconfig.creds.url | trimAll "\"" }}'
