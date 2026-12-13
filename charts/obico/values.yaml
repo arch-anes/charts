@@ -20,26 +20,6 @@ mlIntelImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-intel
   tag: "sha-933a685@sha256:50fb79277847dfae58a30be3823107aee77790859f0aa3a227ab515b07245644"
 
-x-obico-env-from: &obicoEnvFrom
-  - configMapRef:
-      name: obico
-      expandObjectName: true
-  - secretRef:
-      name: obico
-      expandObjectName: true
-
-x-obico-env: &obicoEnv
-  DATABASE_URL:
-    secretKeyRef:
-      expandObjectName: false
-      name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
-      key: url
-  REDIS_URL:
-    secretKeyRef:
-      expandObjectName: false
-      name: '{{ printf "%s-%s" .Release.Name "valkeycreds" }}'
-      key: url
-
 obico:
   # -- Set when the site is served over HTTPS.
   siteUsesHttps: false
@@ -138,8 +118,24 @@ workload:
             - -p
             - "3334"
             - config.routing:application
-          envFrom: *obicoEnvFrom
-          env: *obicoEnv
+          env:
+            SITE_USES_HTTPS: '{{ ternary "true" "false" .Values.obico.siteUsesHttps }}'
+            CSRF_TRUSTED_ORIGINS: '{{ toJson .Values.obico.csrfTrustedOrigins }}'
+            ACCOUNT_ALLOW_SIGN_UP: '{{ ternary "true" "false" .Values.obico.accountAllowSignUp }}'
+            INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
+            ML_API_HOST: '{{ if .Values.mlApi.enabled }}http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333{{ else }}{{ .Values.mlApi.externalHost }}{{ end }}'
+            DJANGO_SECRET_KEY:
+              secretKeyRef:
+                name: obico
+                key: DJANGO_SECRET_KEY
+            DATABASE_URL:
+              secretKeyRef:
+                name: obico
+                key: DATABASE_URL
+            REDIS_URL:
+              secretKeyRef:
+                name: obico
+                key: REDIS_URL
           probes:
             # Liveness is a socket check; /hc/ checks the database and Valkey.
             liveness:
@@ -172,8 +168,24 @@ workload:
             - "2"
             - -Q
             - realtime,celery
-          envFrom: *obicoEnvFrom
-          env: *obicoEnv
+          env:
+            SITE_USES_HTTPS: '{{ ternary "true" "false" .Values.obico.siteUsesHttps }}'
+            CSRF_TRUSTED_ORIGINS: '{{ toJson .Values.obico.csrfTrustedOrigins }}'
+            ACCOUNT_ALLOW_SIGN_UP: '{{ ternary "true" "false" .Values.obico.accountAllowSignUp }}'
+            INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
+            ML_API_HOST: '{{ if .Values.mlApi.enabled }}http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333{{ else }}{{ .Values.mlApi.externalHost }}{{ end }}'
+            DJANGO_SECRET_KEY:
+              secretKeyRef:
+                name: obico
+                key: DJANGO_SECRET_KEY
+            DATABASE_URL:
+              secretKeyRef:
+                name: obico
+                key: DATABASE_URL
+            REDIS_URL:
+              secretKeyRef:
+                name: obico
+                key: REDIS_URL
           probes:
             liveness:
               enabled: false
@@ -193,8 +205,9 @@ workload:
             - -v
             - "2"
             - --noinput
-          envFrom: *obicoEnvFrom
-          env: *obicoEnv
+          envFrom:
+            - secretRef:
+                name: obico
         migrate:
           enabled: true
           type: init
@@ -204,8 +217,9 @@ workload:
             - manage.py
             - migrate
             - --noinput
-          envFrom: *obicoEnvFrom
-          env: *obicoEnv
+          envFrom:
+            - secretRef:
+                name: obico
 
   ml:
     enabled: '{{ .Values.mlApi.enabled }}'
@@ -244,22 +258,10 @@ workload:
             runAsGroup: 0
             readOnlyRootFilesystem: false
 
-configmap:
-  obico:
-    enabled: true
-    expandObjectName: true
-    # Optional variables left at their defaults are omitted from the pod env.
-    dropEmptyKeys: true
-    data:
-      SITE_USES_HTTPS: '{{ ternary "true" "" .Values.obico.siteUsesHttps }}'
-      CSRF_TRUSTED_ORIGINS: '{{ if .Values.obico.csrfTrustedOrigins }}{{ toJson .Values.obico.csrfTrustedOrigins }}{{ end }}'
-      ACCOUNT_ALLOW_SIGN_UP: '{{ ternary "true" "" .Values.obico.accountAllowSignUp }}'
-      INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
-      ML_API_HOST: '{{ if .Values.mlApi.enabled }}http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333{{ else }}{{ .Values.mlApi.externalHost }}{{ end }}'
-
 secret:
   obico:
     enabled: true
-    expandObjectName: true
     data:
       DJANGO_SECRET_KEY: PLACEHOLDERDJANGOSECRETKEY
+      DATABASE_URL: '{{ .Values.dependencies.postgresql.depconfig.creds.complete | trimAll "\"" }}'
+      REDIS_URL: '{{ .Values.dependencies.valkey.depconfig.creds.url | trimAll "\"" }}'

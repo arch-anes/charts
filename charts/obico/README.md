@@ -174,9 +174,11 @@ media volume; the Celery worker also assumes a single beat scheduler.
 | `persistence.data.size` | `1Gi` | Celery beat volume |
 | `persistence.media.size` | `10Gi` | Static assets and media volume |
 
-Add any other non-default environment variable under `configmap.obico.data`
-(secret values under `secret.obico.data`); every web-image container loads both
-with `envFrom`. ML-specific variables go under
+Add other environment variables directly to
+`workload.main.podSpec.containers.main.env` and
+`workload.main.podSpec.containers.tasks.env`; the shared values are defined in
+both. Secret values go under `secret.obico.data` and are referenced with
+`secretKeyRef`. ML-specific variables go under
 `workload.ml.podSpec.containers.ml.env`.
 
 Optional Compose integrations (SMTP, Twilio, Slack, Telegram, Sentry,
