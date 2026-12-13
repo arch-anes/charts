@@ -19,11 +19,12 @@ steps:
       - sudo chown -R "$(id -u):$(id -g)" .
       - |
         set -eu
-        if [ -z "${GHCR_TOKEN:-}" ]; then
+        # Read through printenv so Woodpecker's expression preprocessing cannot consume the secret.
+        if [ -z "$(printenv GHCR_TOKEN)" ]; then
           echo "Woodpecker secret github_actions_pat is missing" >&2
           exit 1
         fi
-        printf '%s' "$GHCR_TOKEN" | helm registry login ghcr.io --username "$GHCR_USERNAME" --password-stdin
+        printenv GHCR_TOKEN | helm registry login ghcr.io --username "$(printenv GHCR_USERNAME)" --password-stdin
       - for chart in charts/*/; do helm dependency update "$chart"; done
       - mkdir -p ./artifacts
       - for chart in charts/*/; do helm package "$chart" -d ./artifacts; done
