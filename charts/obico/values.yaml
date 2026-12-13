@@ -29,14 +29,6 @@ x-obico-env-from: &obicoEnvFrom
       name: obico
       expandObjectName: true
 
-x-obico-init-resources: &obicoInitResources
-  requests:
-    cpu: 50m
-    memory: 128Mi
-  limits:
-    cpu: 500m
-    memory: 512Mi
-
 obico:
   # -- Stable Django SECRET_KEY. When empty, the live Secret is reused on
   # install/upgrade; render-only paths generate a new key every time.
@@ -66,21 +58,6 @@ mlApi:
     - --timeout=120
     - --access-logfile=-
     - wsgi
-  resources: &mlResources
-    requests:
-      cpu: 500m
-      memory: 1Gi
-    limits:
-      cpu: "2"
-      memory: 2Gi
-  gpuResources: &mlGpuResources
-    requests:
-      cpu: 500m
-      memory: 1Gi
-    limits:
-      cpu: "2"
-      memory: 2Gi
-      nvidia.com/gpu: 1
 
 # PostgreSQL and Valkey are provided by the common library. Their passwords are
 # generated on install and reused from the live credential Secrets on upgrade;
@@ -115,13 +92,6 @@ web:
     - -p
     - "3334"
     - config.routing:application
-  resources: &webResources
-    requests:
-      cpu: 250m
-      memory: 512Mi
-    limits:
-      cpu: "1"
-      memory: 1Gi
 
 tasks:
   # -- Celery worker command with the embedded beat scheduler.
@@ -139,14 +109,6 @@ tasks:
     - "2"
     - -Q
     - realtime,celery
-  # The timelapse task runs ffmpeg; keep headroom above the encode peak.
-  resources: &tasksResources
-    requests:
-      cpu: 100m
-      memory: 512Mi
-    limits:
-      cpu: "1"
-      memory: 2Gi
 
 service:
   main:
@@ -295,7 +257,6 @@ workload:
                 initialDelaySeconds: 10
                 periodSeconds: 10
                 failureThreshold: 30
-          resources: *webResources
         tasks:
           enabled: true
           imageSelector: image
@@ -308,7 +269,6 @@ workload:
               enabled: false
             startup:
               enabled: false
-          resources: *tasksResources
       initContainers:
         collectstatic:
           enabled: true
@@ -322,7 +282,6 @@ workload:
             - "2"
             - --noinput
           envFrom: *obicoEnvFrom
-          resources: *obicoInitResources
         migrate:
           enabled: true
           type: init
@@ -333,7 +292,6 @@ workload:
             - migrate
             - --noinput
           envFrom: *obicoEnvFrom
-          resources: *obicoInitResources
 
   ml:
     enabled: '{{ and .Values.mlApi.enabled (not .Values.mlApi.gpu) }}'
@@ -379,7 +337,6 @@ workload:
                 initialDelaySeconds: 10
                 periodSeconds: 10
                 failureThreshold: 30
-          resources: *mlResources
           # The inference images expect root for their model/runtime caches.
           securityContext:
             runAsUser: 0
@@ -393,9 +350,6 @@ workload:
     replicas: '{{ .Values.mlApi.replicaCount }}'
     dbWait: false
     podSpec:
-      # The CUDA inference image is published for amd64 only.
-      nodeSelector:
-        kubernetes.io/arch: amd64
       containers:
         ml:
           enabled: true
@@ -433,7 +387,6 @@ workload:
                 initialDelaySeconds: 10
                 periodSeconds: 10
                 failureThreshold: 30
-          resources: *mlGpuResources
           securityContext:
             runAsUser: 0
             runAsGroup: 0

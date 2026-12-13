@@ -113,11 +113,21 @@ The ML API runs on the CPU by default. To use the CUDA image:
 ```yaml
 mlApi:
   gpu: true
+workload:
+  mlgpu:
+    podSpec:
+      containers:
+        ml:
+          resources:
+            limits:
+              nvidia.com/gpu: 1
 podOptions:
   nodeSelector:
+    kubernetes.io/arch: amd64
     nvidia.com/gpu.present: "true"
 ```
 
+The chart only selects the CUDA image; it does not request a GPU for you.
 This requires the NVIDIA device plugin. The GPU image is amd64-only.
 
 To disable the bundled ML API entirely, set `mlApi.enabled: false` and point
