@@ -95,15 +95,20 @@ yourself, or `storageClass` to override the cluster default.
 
 ## Accelerated inference
 
-The ML API runs on the CPU image by default. To use an accelerator, override
-`mlImage`; the chart does not request accelerator resources for you.
+The chart provides three digest-pinned ML image selectors:
+
+- `mlImage` — CPU (default)
+- `mlGpuImage` — NVIDIA CUDA
+- `mlIntelImage` — Intel OpenVINO
+
+Set `mlApi.imageSelector` to choose one. The chart does not request accelerator
+resources for you.
 
 ### NVIDIA CUDA
 
 ```yaml
-mlImage:
-  repository: ghcr.io/thespaghettidetective/obico-ml-api-gpu
-  tag: "2026.12.5@sha256:ac7a583d46a652b4d9a377d8abf2c32dec6d4a630b43a0bb07642f525ed41505"
+mlApi:
+  imageSelector: mlGpuImage
 workload:
   ml:
     podSpec:
@@ -123,9 +128,8 @@ This requires the NVIDIA device plugin. The CUDA image is amd64-only.
 ### Intel OpenVINO
 
 ```yaml
-mlImage:
-  repository: ghcr.io/thespaghettidetective/obico-ml-api-intel
-  tag: "sha-933a685@sha256:50fb79277847dfae58a30be3823107aee77790859f0aa3a227ab515b07245644"
+mlApi:
+  imageSelector: mlIntelImage
 workload:
   ml:
     podSpec:
@@ -165,6 +169,7 @@ media volume; the Celery worker also assumes a single beat scheduler.
 | `obico.csrfTrustedOrigins` | `[]` | CSRF trusted origins |
 | `obico.accountAllowSignUp` | `false` | Allow public sign-ups |
 | `mlApi.enabled` | `true` | Deploy the bundled ML API |
+| `mlApi.imageSelector` | `mlImage` | CPU, CUDA or OpenVINO ML image |
 | `mlApi.externalHost` | `""` | External ML API URL when disabled |
 | `persistence.data.size` | `1Gi` | Celery beat volume |
 | `persistence.media.size` | `10Gi` | Static assets and media volume |
