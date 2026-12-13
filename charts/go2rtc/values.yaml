@@ -1,0 +1,86 @@
+# Image definitions
+image:
+  repository: docker.io/alexxit/go2rtc
+  tag: "{{ .Chart.AppVersion }}"
+  pullPolicy: IfNotPresent
+
+podOptions:
+  # The go2rtc image is multi-arch. Clear the common library's amd64 default.
+  nodeSelector:
+    kubernetes.io/arch: ""
+  # This chart uses no PVCs; avoid the common library's PVC pod affinity.
+  defaultAffinity: false
+
+securityContext:
+  pod:
+    supplementalGroups:
+      - 44
+
+# go2rtc configuration. The ConfigMap is mounted at /config/go2rtc.yaml.
+#
+# Devices, streams, auth, and device-plugin resources belong to the chart's
+# consumer. Override configmap.go2rtc.data["go2rtc.yaml"] with the complete
+# config when adding streams.
+configmap:
+  go2rtc:
+    enabled: true
+    data:
+      go2rtc.yaml: |
+        api:
+          listen: ":1984"
+        log:
+          level: info
+        rtsp:
+          listen: ":8554"
+        streams: {}
+        webrtc:
+          listen: ":8555"
+
+service:
+  main:
+    ports:
+      main:
+        port: 1984
+        targetPort: 1984
+      rtsp:
+        enabled: true
+        port: 8554
+        targetPort: 8554
+
+workload:
+  main:
+    podSpec:
+      containers:
+        main:
+          args:
+            - -config
+            - /config/go2rtc.yaml
+          probes:
+            liveness:
+              enabled: true
+              type: tcp
+              port: 1984
+            readiness:
+              enabled: true
+              type: tcp
+              port: 1984
+            startup:
+              enabled: true
+              type: tcp
+              port: 1984
+
+persistence:
+  config:
+    enabled: true
+    type: configmap
+    objectName: go2rtc
+    mountPath: /config/go2rtc.yaml
+    subPath: go2rtc.yaml
+    readOnly: true
+    targetSelector:
+      main:
+        main: {}
+
+ingress:
+  main:
+    enabled: false

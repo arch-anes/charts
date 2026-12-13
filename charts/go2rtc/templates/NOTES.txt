@@ -1,0 +1,8 @@
+{{- $fullname := include "tc.v1.common.lib.chart.names.fullname" . -}}
+go2rtc has been deployed.
+
+HTTP API: http://{{ $fullname }}.{{ .Release.Namespace }}.svc.cluster.local:1984
+RTSP:     rtsp://{{ $fullname }}.{{ .Release.Namespace }}.svc.cluster.local:8554
+
+Configure streams and devices in the consuming chart's values. The generated
+go2rtc configuration is mounted read-only.
