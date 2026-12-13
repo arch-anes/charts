@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=./values.schema.json
+# Obico is a multi-service Django stack: a Daphne web server, a Celery worker
+# with beat and an ML inference API. The web server and Celery worker share one
+# pod.
+
+image:
+  repository: ghcr.io/thespaghettidetective/obico-web
+  tag: "{{ .Chart.AppVersion }}@sha256:3764007b4fded7dd598f05731385d73da4659aef66f1477d0d67c7e62c385e4b"
+
+# ML inference images. Select one in workload.ml.podSpec.containers.ml.
+mlImage:
+  repository: ghcr.io/thespaghettidetective/obico-ml-api-cpu
+  tag: "{{ .Chart.AppVersion }}@sha256:4932349fa2dfd11dfe58ade46b868eaf851242095980c1d5e2d450029bf7815e"
+
+mlCudaImage:
+  repository: ghcr.io/thespaghettidetective/obico-ml-api-gpu
+  tag: "{{ .Chart.AppVersion }}@sha256:ac7a583d46a652b4d9a377d8abf2c32dec6d4a630b43a0bb07642f525ed41505"
+
+mlIntelImage:
+  repository: ghcr.io/thespaghettidetective/obico-ml-api-intel
+  tag: "sha-933a685@sha256:50fb79277847dfae58a30be3823107aee77790859f0aa3a227ab515b07245644"
+
+dependencies:
+  postgresql:
+    enabled: true
+    depconfig:
+      postgresqlUsername: obico
+      postgresqlDatabase: obico
+  valkey:
+    enabled: true
+    persistence:
+      data:
+        size: 1Gi
+
+service:
+  main:
+    ports:
+      main:
+        port: 3334
+  ml:
+    enabled: true
+    targetSelector: ml
+    ports:
+      ml:
+        enabled: true
+        port: 3333
+        protocol: http
+
+persistence:
+  # Generated static assets and user media (STATIC_ROOT and MEDIA_ROOT).
+  media:
+    enabled: true
+    mountPath: /app/static_build
+    targetSelector:
+      main:
+        main: {}
+        tasks: {}
+        collectstatic: {}
+
+notes:
+  custom: |
+    ## Obico
+
+    Before first start, replace PLACEHOLDERDJANGOSECRETKEY in secret.obico.data
+    and the PLACEHOLDERPASSWORD values under dependencies.postgresql.depconfig
+    and dependencies.valkey.depconfig with unique values.
+
+    {{ include "tc.v1.common.lib.chart.externalUrls" . }}
+
+workload:
+  main:
+    podSpec:
+      containers:
+        main:
+          command:
+            - daphne
+            - -b
+            - 0.0.0.0
+            - -p
+            - "3334"
+            - config.routing:application
+          env:
+            INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
+            ML_API_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333'
+            DJANGO_SECRET_KEY:
+              secretKeyRef:
+                name: obico
+                key: DJANGO_SECRET_KEY
+            DATABASE_URL:
+              secretKeyRef:
+                name: obico
+                key: DATABASE_URL
+            REDIS_URL:
+              secretKeyRef:
+                name: obico
+                key: REDIS_URL
+          probes:
+            # Liveness is a socket check; /hc/ checks the database and Valkey.
+            liveness:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3334
+            readiness:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3334
+            startup:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3334
+        tasks:
+          enabled: true
+          imageSelector: image
+          command:
+            - celery
+            - -A
+            - config
+            - worker
+            - --beat
+            - --schedule
+            - /tmp/celerybeat-schedule
+            - -l
+            - info
+            - --concurrency
+            - "2"
+            - --queues
+            - realtime,celery
+          env:
+            INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
+            ML_API_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333'
+            DJANGO_SECRET_KEY:
+              secretKeyRef:
+                name: obico
+                key: DJANGO_SECRET_KEY
+            DATABASE_URL:
+              secretKeyRef:
+                name: obico
+                key: DATABASE_URL
+            REDIS_URL:
+              secretKeyRef:
+                name: obico
+                key: REDIS_URL
+          probes:
+            liveness:
+              enabled: false
+            readiness:
+              enabled: false
+            startup:
+              enabled: false
+      initContainers:
+        collectstatic:
+          enabled: true
+          type: init
+          imageSelector: image
+          command:
+            - python
+            - manage.py
+            - collectstatic
+            - -v
+            - "2"
+            - --noinput
+          env:
+            DJANGO_SECRET_KEY:
+              secretKeyRef:
+                name: obico
+                key: DJANGO_SECRET_KEY
+            DATABASE_URL:
+              secretKeyRef:
+                name: obico
+                key: DATABASE_URL
+        migrate:
+          enabled: true
+          type: init
+          imageSelector: image
+          command:
+            - python
+            - manage.py
+            - migrate
+            - --noinput
+          env:
+            DJANGO_SECRET_KEY:
+              secretKeyRef:
+                name: obico
+                key: DJANGO_SECRET_KEY
+            DATABASE_URL:
+              secretKeyRef:
+                name: obico
+                key: DATABASE_URL
+
+  ml:
+    enabled: true
+    type: Deployment
+    dbWait: false
+    podSpec:
+      containers:
+        ml:
+          enabled: true
+          primary: true
+          imageSelector: mlImage
+          args:
+            - gunicorn
+            - --bind=0.0.0.0:3333
+            - --workers=1
+            - --access-logfile=-
+            - wsgi
+          probes:
+            liveness:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3333
+            readiness:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3333
+            startup:
+              enabled: true
+              type: http
+              path: /hc/
+              port: 3333
+          # The inference images expect root for their model/runtime caches.
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            readOnlyRootFilesystem: false
+
+secret:
+  obico:
+    enabled: true
+    data:
+      DJANGO_SECRET_KEY: PLACEHOLDERDJANGOSECRETKEY
+      DATABASE_URL: '{{ .Values.dependencies.postgresql.depconfig.creds.complete | trimAll "\"" }}'
+      REDIS_URL: '{{ .Values.dependencies.valkey.depconfig.creds.url | trimAll "\"" }}'

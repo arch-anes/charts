@@ -1,0 +1,28 @@
+apiVersion: v2
+name: obico
+description: Self-hosted Obico server for AI-powered 3D printer monitoring (OctoPrint/Klipper), based on the trueforge common library
+icon: https://www.obico.io/img/logo.svg
+home: https://www.obico.io/
+type: application
+version: 0.1.0
+appVersion: "2026.12.5" # renovate: image=ghcr.io/thespaghettidetective/obico-web
+keywords:
+  - obico
+  - 3d-printing
+  - octoprint
+  - klipper
+  - monitoring
+  - ai
+  - spaghetti-detective
+sources:
+  - https://github.com/TheSpaghettiDetective/obico-server/
+annotations:
+  trueforge.org/category: media
+dependencies:
+  - name: common
+    version: 32.14.0
+    repository: oci://oci.trueforge.org/truecharts
+    condition: ""
+    alias: ""
+    tags: []
+    import-values: []
