@@ -6,23 +6,19 @@
 image:
   repository: ghcr.io/thespaghettidetective/obico-web
   tag: "2026.12.5@sha256:3764007b4fded7dd598f05731385d73da4659aef66f1477d0d67c7e62c385e4b"
-  pullPolicy: IfNotPresent
 
 # ML inference images. Select one with mlApi.imageSelector.
 mlImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-cpu
   tag: "2026.12.5@sha256:4932349fa2dfd11dfe58ade46b868eaf851242095980c1d5e2d450029bf7815e"
-  pullPolicy: IfNotPresent
 
 mlCudaImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-gpu
   tag: "2026.12.5@sha256:ac7a583d46a652b4d9a377d8abf2c32dec6d4a630b43a0bb07642f525ed41505"
-  pullPolicy: IfNotPresent
 
 mlIntelImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-intel
   tag: "sha-933a685@sha256:50fb79277847dfae58a30be3823107aee77790859f0aa3a227ab515b07245644"
-  pullPolicy: IfNotPresent
 
 x-obico-env-from: &obicoEnvFrom
   - configMapRef:
@@ -74,48 +70,22 @@ dependencies:
 
 service:
   main:
-    enabled: true
-    primary: true
-    type: ClusterIP
     ports:
       main:
-        enabled: true
-        primary: true
         port: 3334
-        targetPort: 3334
-        protocol: http
   ml:
     enabled: '{{ .Values.mlApi.enabled }}'
-    type: ClusterIP
     targetSelector: ml
     ports:
       ml:
         enabled: true
         port: 3333
-        targetPort: 3333
         protocol: http
-
-ingress:
-  main:
-    enabled: false
-    primary: true
-    ingressClassName: ""
-    annotations: {}
-    hosts: []
-    #  - host: obico.example.com
-    #    paths:
-    #      - path: /
-    #        pathType: Prefix
-    tls: []
-    #  - secretName: obico-tls
-    #    hosts:
-    #      - obico.example.com
 
 persistence:
   # Celery beat schedule.
   data:
     enabled: true
-    type: pvc
     size: 1Gi
     retain: true
     mountPath: /data
@@ -125,7 +95,6 @@ persistence:
   # Generated static assets and user media (STATIC_ROOT and MEDIA_ROOT).
   media:
     enabled: true
-    type: pvc
     size: 10Gi
     retain: true
     mountPath: /app/static_build
@@ -139,14 +108,8 @@ securityContext:
   container:
     runAsUser: 65534
     runAsGroup: 65534
-    readOnlyRootFilesystem: true
-    allowPrivilegeEscalation: false
-    capabilities:
-      drop:
-        - ALL
   pod:
     fsGroup: 65534
-    fsGroupChangePolicy: OnRootMismatch
 
 notes:
   custom: |
@@ -165,17 +128,9 @@ podOptions:
 
 workload:
   main:
-    enabled: true
-    primary: true
-    type: Deployment
-    replicas: 1
-    strategy: Recreate
     podSpec:
       containers:
         main:
-          enabled: true
-          primary: true
-          imageSelector: image
           command:
             - daphne
             - -b
@@ -254,7 +209,6 @@ workload:
 
   ml:
     enabled: '{{ .Values.mlApi.enabled }}'
-    primary: false
     type: Deployment
     dbWait: false
     podSpec:
