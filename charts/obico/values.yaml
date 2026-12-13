@@ -162,9 +162,15 @@ workload:
             - -v
             - "2"
             - --noinput
-          envFrom:
-            - secretRef:
+          env:
+            DJANGO_SECRET_KEY:
+              secretKeyRef:
                 name: obico
+                key: DJANGO_SECRET_KEY
+            DATABASE_URL:
+              secretKeyRef:
+                name: obico
+                key: DATABASE_URL
         migrate:
           enabled: true
           type: init
@@ -174,9 +180,15 @@ workload:
             - manage.py
             - migrate
             - --noinput
-          envFrom:
-            - secretRef:
+          env:
+            DJANGO_SECRET_KEY:
+              secretKeyRef:
                 name: obico
+                key: DJANGO_SECRET_KEY
+            DATABASE_URL:
+              secretKeyRef:
+                name: obico
+                key: DATABASE_URL
 
   ml:
     enabled: true
