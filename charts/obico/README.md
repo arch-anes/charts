@@ -91,12 +91,13 @@ both containers when sign-ups should be open.
 
 ## Persistence
 
-- `data` (1 GiB) — Celery beat schedule.
 - `media` (10 GiB) — generated static assets and user media. It is mounted at
   `/app/static_build`, which contains both Django's `STATIC_ROOT` and
   `MEDIA_ROOT` (`/app/static_build/media`).
 - `valkey-data` (1 GiB) — broker data.
 - PostgreSQL data is managed by CloudNativePG in the default operator mode.
+
+The Celery beat schedule is written to `/tmp` and recreated after a restart.
 
 Use `persistence.<volume>.existingClaim` to mount a volume you provisioned
 yourself, or `storageClass` to override the cluster default.
@@ -168,7 +169,6 @@ media volume; the Celery worker also assumes a single beat scheduler.
 | `mlImage` | pinned CPU image | Default ML image |
 | `mlCudaImage` | pinned CUDA image | Optional CUDA ML image |
 | `mlIntelImage` | pinned OpenVINO image | Optional Intel ML image |
-| `persistence.data.size` | `1Gi` | Celery beat volume |
 | `persistence.media.size` | `10Gi` | Static assets and media volume |
 
 Add other environment variables directly to

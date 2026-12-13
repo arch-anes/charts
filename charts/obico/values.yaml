@@ -5,23 +5,21 @@
 
 image:
   repository: ghcr.io/thespaghettidetective/obico-web
-  tag: "2026.12.5@sha256:3764007b4fded7dd598f05731385d73da4659aef66f1477d0d67c7e62c385e4b"
+  tag: "{{ .Chart.AppVersion }}@sha256:3764007b4fded7dd598f05731385d73da4659aef66f1477d0d67c7e62c385e4b"
 
 # ML inference images. Select one in workload.ml.podSpec.containers.ml.
 mlImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-cpu
-  tag: "2026.12.5@sha256:4932349fa2dfd11dfe58ade46b868eaf851242095980c1d5e2d450029bf7815e"
+  tag: "{{ .Chart.AppVersion }}@sha256:4932349fa2dfd11dfe58ade46b868eaf851242095980c1d5e2d450029bf7815e"
 
 mlCudaImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-gpu
-  tag: "2026.12.5@sha256:ac7a583d46a652b4d9a377d8abf2c32dec6d4a630b43a0bb07642f525ed41505"
+  tag: "{{ .Chart.AppVersion }}@sha256:ac7a583d46a652b4d9a377d8abf2c32dec6d4a630b43a0bb07642f525ed41505"
 
 mlIntelImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-intel
   tag: "sha-933a685@sha256:50fb79277847dfae58a30be3823107aee77790859f0aa3a227ab515b07245644"
 
-# The dependency passwords default to PLACEHOLDERPASSWORD. Override both before
-# the first start; changing them later does not change an existing database.
 dependencies:
   postgresql:
     enabled: true
@@ -49,15 +47,6 @@ service:
         protocol: http
 
 persistence:
-  # Celery beat schedule.
-  data:
-    enabled: true
-    size: 1Gi
-    retain: true
-    mountPath: /data
-    targetSelector:
-      main:
-        tasks: {}
   # Generated static assets and user media (STATIC_ROOT and MEDIA_ROOT).
   media:
     enabled: true
@@ -132,12 +121,12 @@ workload:
             - worker
             - --beat
             - --schedule
-            - /data/celerybeat-schedule
+            - /tmp/celerybeat-schedule
             - -l
             - info
-            - -c
+            - --concurrency
             - "2"
-            - -Q
+            - --queues
             - realtime,celery
           env:
             INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
@@ -204,7 +193,7 @@ workload:
             - gunicorn
             - --bind=0.0.0.0:3333
             - --workers=1
-            - --timeout=120
+            - --access-logfile=-
             - wsgi
           probes:
             liveness:
