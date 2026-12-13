@@ -15,6 +15,10 @@ securityContext:
   pod:
     supplementalGroups:
       - 44
+      - 46
+      - 109
+      - 110
+      - 993
 
 # go2rtc configuration. The ConfigMap is mounted at /config/go2rtc.yaml.
 #

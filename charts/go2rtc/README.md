@@ -87,23 +87,28 @@ A single go2rtc instance can serve multiple devices. If the devices are on
 different hosts, deploy separate releases of this chart with each host's
 devices and streams. There is no host mapping inside the chart.
 
-If the device node is not readable by GID `44`, adjust `supplementalGroups` or
-the container security context in the consuming values.
+If the device node is not readable by these GIDs, adjust `supplementalGroups`
+or the container security context in the consuming values.
 
 ## Security context
 
-The chart adds supplemental group `44` (`video`) for device access:
+The chart adds the common host device groups for video, render, and input
+devices:
 
 ```yaml
 securityContext:
   pod:
     supplementalGroups:
       - 44
+      - 46
+      - 109
+      - 110
+      - 993
 ```
 
 The common library provides the container defaults: non-root, read-only root
 filesystem, no privilege escalation, and all capabilities dropped. Override
-`securityContext.pod.supplementalGroups` if the video group has a different GID.
+`securityContext.pod.supplementalGroups` if the host uses different GIDs.
 
 ## Authentication
 
