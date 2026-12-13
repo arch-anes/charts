@@ -130,21 +130,6 @@ secrets:
     # @section -- Observability
     METRICS_SECRET: "scrape_metrics_password"
 
-nats:
-  # -- deploy a NATS and configure stalwart to use it as coordinator
-  # @section -- Cluster
-  enabled: false
-  # -- NATS configure
-  # @section -- Cluster
-  config: {}
-  promExporter:
-    # -- deploy prometheus exporter to NATS (in coordinator setup)
-    # @section -- Observability
-    enabled: false
-    podMonitor:
-      # -- deploy pod monitor for NATS prometheus exporter (in coordinator setup)
-      # @section -- Observability
-      enabled: false
 webclients:
   networkPolicy:
     enabled: false
@@ -547,7 +532,7 @@ ingress:
   #    hosts:
   #      - chart-example.local
 
-# -- Deploy Traefik TCP routes for the configured service ports.
+# Deploy Traefik TCP routes for the configured service ports.
 # Routes with a truthy `proxyProtocol` value reference the release-wide
 # ServersTransportTCP (requires Traefik >= v3.5.2 CRDs).
 traefik:

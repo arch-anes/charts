@@ -16,8 +16,6 @@ spec:
   # OrderedReady start at last container and not first
   # https://github.com/kubernetes/kubernetes/issues/128315
   podManagementPolicy: Parallel
-  ordinals:
-    start: 1
   selector:
     matchLabels:
       {{- include "stalwart-mail.selectorLabels" . | nindent 6 }}
