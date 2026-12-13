@@ -71,15 +71,23 @@ ingress:
       - secretName: obico-tls
         hosts:
           - obico.example.com
-obico:
-  siteUsesHttps: true
-  csrfTrustedOrigins:
-    - https://obico.example.com
+workload:
+  main:
+    podSpec:
+      containers:
+        main:
+          env:
+            SITE_USES_HTTPS: "true"
+            CSRF_TRUSTED_ORIGINS: '["https://obico.example.com"]'
+        tasks:
+          env:
+            SITE_USES_HTTPS: "true"
+            CSRF_TRUSTED_ORIGINS: '["https://obico.example.com"]'
 ```
 
-Set `obico.siteUsesHttps` when the site is served over HTTPS, otherwise Django
-rejects HTTPS form posts (login, signup, admin). `CSRF_TRUSTED_ORIGINS` is only
-set when `obico.csrfTrustedOrigins` is non-empty.
+Set both env values when the site is served over HTTPS, otherwise Django
+rejects HTTPS form posts (login, signup, admin). Add `ACCOUNT_ALLOW_SIGN_UP` on
+both containers when sign-ups should be open.
 
 ## Persistence
 
@@ -101,26 +109,24 @@ The chart provides three digest-pinned ML image selectors:
 - `mlCudaImage` — NVIDIA CUDA
 - `mlIntelImage` — Intel OpenVINO
 
-Set `mlApi.imageSelector` to choose one. The chart does not request accelerator
-resources for you.
+Select it with `workload.ml.podSpec.containers.ml.imageSelector`. The chart does
+not request accelerator resources for you.
 
 ### NVIDIA CUDA
 
 ```yaml
-mlApi:
-  imageSelector: mlCudaImage
 workload:
   ml:
     podSpec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        nvidia.com/gpu.present: "true"
       containers:
         ml:
+          imageSelector: mlCudaImage
           resources:
             limits:
               nvidia.com/gpu: 1
-podOptions:
-  nodeSelector:
-    kubernetes.io/arch: amd64
-    nvidia.com/gpu.present: "true"
 ```
 
 This requires the NVIDIA device plugin. The CUDA image is amd64-only.
@@ -128,33 +134,26 @@ This requires the NVIDIA device plugin. The CUDA image is amd64-only.
 ### Intel OpenVINO
 
 ```yaml
-mlApi:
-  imageSelector: mlIntelImage
 workload:
   ml:
     podSpec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
       containers:
         ml:
+          imageSelector: mlIntelImage
           env:
             ML_API_GPU_PROVIDER: OpenVINOExecutionProvider
             ML_API_OPENVINO_DEVICE: GPU
           resources:
             limits:
               gpu.intel.com/i915: 1
-podOptions:
-  nodeSelector:
-    kubernetes.io/arch: amd64
 ```
 
 This requires an Intel GPU device plugin and a supported Intel kernel driver.
 The resource name depends on the plugin (`gpu.intel.com/i915` or
 `gpu.intel.com/xe`). The OpenVINO image falls back to its CPU provider when GPU
 initialization fails.
-
-To disable the bundled ML API entirely, set `mlApi.enabled: false` and point
-`mlApi.externalHost` at another instance. Obico still calls the ML API for
-printers that have detection enabled, so also turn detection off on those
-printers if no external instance is available.
 
 ## Scaling
 
@@ -165,12 +164,10 @@ media volume; the Celery worker also assumes a single beat scheduler.
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `obico.siteUsesHttps` | `false` | Site is served over HTTPS |
-| `obico.csrfTrustedOrigins` | `[]` | CSRF trusted origins |
-| `obico.accountAllowSignUp` | `false` | Allow public sign-ups |
-| `mlApi.enabled` | `true` | Deploy the bundled ML API |
-| `mlApi.imageSelector` | `mlImage` | CPU, CUDA or OpenVINO ML image |
-| `mlApi.externalHost` | `""` | External ML API URL when disabled |
+| `image` | pinned web image | Web and Celery image |
+| `mlImage` | pinned CPU image | Default ML image |
+| `mlCudaImage` | pinned CUDA image | Optional CUDA ML image |
+| `mlIntelImage` | pinned OpenVINO image | Optional Intel ML image |
 | `persistence.data.size` | `1Gi` | Celery beat volume |
 | `persistence.media.size` | `10Gi` | Static assets and media volume |
 

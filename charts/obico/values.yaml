@@ -7,7 +7,7 @@ image:
   repository: ghcr.io/thespaghettidetective/obico-web
   tag: "2026.12.5@sha256:3764007b4fded7dd598f05731385d73da4659aef66f1477d0d67c7e62c385e4b"
 
-# ML inference images. Select one with mlApi.imageSelector.
+# ML inference images. Select one in workload.ml.podSpec.containers.ml.
 mlImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-cpu
   tag: "2026.12.5@sha256:4932349fa2dfd11dfe58ade46b868eaf851242095980c1d5e2d450029bf7815e"
@@ -19,20 +19,6 @@ mlCudaImage:
 mlIntelImage:
   repository: ghcr.io/thespaghettidetective/obico-ml-api-intel
   tag: "sha-933a685@sha256:50fb79277847dfae58a30be3823107aee77790859f0aa3a227ab515b07245644"
-
-obico:
-  # -- Set when the site is served over HTTPS.
-  siteUsesHttps: false
-  # -- Django CSRF trusted origins, e.g. ["https://obico.example.com"].
-  csrfTrustedOrigins: []
-  accountAllowSignUp: false
-
-mlApi:
-  enabled: true
-  # -- ML image: mlImage (CPU), mlCudaImage (CUDA) or mlIntelImage (OpenVINO).
-  imageSelector: mlImage
-  # -- External ML API URL, used when enabled is false.
-  externalHost: ""
 
 # The dependency passwords default to PLACEHOLDERPASSWORD. Override both before
 # the first start; changing them later does not change an existing database.
@@ -54,7 +40,7 @@ service:
       main:
         port: 3334
   ml:
-    enabled: '{{ .Values.mlApi.enabled }}'
+    enabled: true
     targetSelector: ml
     ports:
       ml:
@@ -84,13 +70,6 @@ persistence:
         tasks: {}
         collectstatic: {}
 
-securityContext:
-  container:
-    runAsUser: 65534
-    runAsGroup: 65534
-  pod:
-    fsGroup: 65534
-
 notes:
   custom: |
     ## Obico
@@ -100,11 +79,6 @@ notes:
     and dependencies.valkey.depconfig with unique values.
 
     {{ include "tc.v1.common.lib.chart.externalUrls" . }}
-
-podOptions:
-  # The Obico images are multi-arch; clear the common library's amd64 default.
-  nodeSelector:
-    kubernetes.io/arch: ""
 
 workload:
   main:
@@ -119,11 +93,8 @@ workload:
             - "3334"
             - config.routing:application
           env:
-            SITE_USES_HTTPS: '{{ ternary "true" "false" .Values.obico.siteUsesHttps }}'
-            CSRF_TRUSTED_ORIGINS: '{{ toJson .Values.obico.csrfTrustedOrigins }}'
-            ACCOUNT_ALLOW_SIGN_UP: '{{ ternary "true" "false" .Values.obico.accountAllowSignUp }}'
             INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
-            ML_API_HOST: '{{ if .Values.mlApi.enabled }}http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333{{ else }}{{ .Values.mlApi.externalHost }}{{ end }}'
+            ML_API_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333'
             DJANGO_SECRET_KEY:
               secretKeyRef:
                 name: obico
@@ -169,11 +140,8 @@ workload:
             - -Q
             - realtime,celery
           env:
-            SITE_USES_HTTPS: '{{ ternary "true" "false" .Values.obico.siteUsesHttps }}'
-            CSRF_TRUSTED_ORIGINS: '{{ toJson .Values.obico.csrfTrustedOrigins }}'
-            ACCOUNT_ALLOW_SIGN_UP: '{{ ternary "true" "false" .Values.obico.accountAllowSignUp }}'
             INTERNAL_MEDIA_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}:3334'
-            ML_API_HOST: '{{ if .Values.mlApi.enabled }}http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333{{ else }}{{ .Values.mlApi.externalHost }}{{ end }}'
+            ML_API_HOST: 'http://{{ include "tc.v1.common.lib.chart.names.fullname" . }}-ml:3333'
             DJANGO_SECRET_KEY:
               secretKeyRef:
                 name: obico
@@ -222,7 +190,7 @@ workload:
                 name: obico
 
   ml:
-    enabled: '{{ .Values.mlApi.enabled }}'
+    enabled: true
     type: Deployment
     dbWait: false
     podSpec:
@@ -230,7 +198,7 @@ workload:
         ml:
           enabled: true
           primary: true
-          imageSelector: '{{ .Values.mlApi.imageSelector }}'
+          imageSelector: mlImage
           # args, not command, so the NVIDIA entrypoint of the CUDA image runs.
           args:
             - gunicorn
