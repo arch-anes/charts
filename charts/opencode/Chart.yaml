@@ -4,6 +4,8 @@ description: A web-based instance of OpenCode AI coding agent with Podman suppor
 type: application
 version: 2.7.0
 appVersion: 2.5.1 # renovate: image=ghcr.io/arch-anes/opencode
+annotations:
+  org.opencontainers.image.source: https://github.com/arch-anes/charts
 dependencies:
   - name: common
     version: 32.15.0

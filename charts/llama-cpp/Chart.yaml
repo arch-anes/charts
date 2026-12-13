@@ -4,6 +4,8 @@ description: A Helm chart for llama.cpp server based on trueforge common library
 type: application
 version: 1.5.0
 appVersion: b13235 # renovate: image=ghcr.io/ggml-org/llama.cpp
+annotations:
+  org.opencontainers.image.source: https://github.com/arch-anes/charts
 dependencies:
   - name: common
     version: 32.15.0

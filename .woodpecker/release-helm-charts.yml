@@ -6,42 +6,41 @@ clone:
       partial: false
 
 steps:
-  - name: Create GitHub App token
-    image: ghcr.io/yyewolf/woodpecker-plugins/github-app-token:1.2.4
-    settings:
-      github_app_id:
-        from_secret: archanes_github_app_id
-      github_installation_id:
-        from_secret: archanes_github_app_installation_id
-      github_private_key_pem:
-        from_secret: archanes_github_app_private_key
-      output_file: .github_token
-
-  - name: Configure git
+  - name: Publish Helm charts to GHCR
     image: ghcr.io/arch-anes/dev-container-kubernetes:latest
+    environment:
+      # GHCR rejects GitHub App tokens; use a classic PAT.
+      GHCR_TOKEN:
+        from_secret: github_actions_pat
+      HELM_REGISTRY_CONFIG: /tmp/helm-registry.json
+      OCI_REPOSITORY: ghcr.io/arch-anes/charts
+      GHCR_USERNAME: x-access-token
     commands:
       - sudo chown -R "$(id -u):$(id -g)" .
       - |
-        token=$(cat .github_token)
-        rm -f .github_token
-        if [ -z "$token" ]; then
-          echo "github app token is missing" >&2
+        set -eu
+        if [ -z "${GHCR_TOKEN:-}" ]; then
+          echo "Woodpecker secret github_actions_pat is missing" >&2
           exit 1
         fi
-        git config user.name "Woodpecker CI"
-        git config user.email "woodpecker@users.noreply.woodpecker-ci.org"
-        push_url=$(echo "${CI_REPO_CLONE_URL}" | sed "s#://#://x-access-token:$token@#")
-        git remote set-url origin "$push_url"
+        printf '%s' "$GHCR_TOKEN" | helm registry login ghcr.io --username "$GHCR_USERNAME" --password-stdin
       - for chart in charts/*/; do helm dependency update "$chart"; done
       - mkdir -p ./artifacts
       - for chart in charts/*/; do helm package "$chart" -d ./artifacts; done
-      - git fetch origin gh-pages || true
-      - git checkout gh-pages || git checkout --orphan gh-pages
-      - mv ./artifacts/* ./
-      - helm repo index . --merge index.yaml --url https://arch-anes.github.io/charts
-      - git add .
-      - git commit -m "Update Helm charts"
-      - git push origin gh-pages
+      - |
+        set -eu
+        for package in ./artifacts/*.tgz; do
+          metadata=$(helm show chart "$package")
+          # Dependency entries are indented; match top-level fields only.
+          name=$(printf '%s\n' "$metadata" | awk '/^name:/ { print $2; exit }' | tr -d '"')
+          version=$(printf '%s\n' "$metadata" | awk '/^version:/ { print $2; exit }' | tr -d '"')
+          if helm show chart "oci://$OCI_REPOSITORY/$name" --version "$version" >/dev/null 2>&1; then
+            echo "skip: $name $version"
+          else
+            echo "publish: $name $version"
+            helm push "$package" "oci://$OCI_REPOSITORY"
+          fi
+        done
 
 when:
   - event: push
