@@ -10,7 +10,7 @@ A small catalog of Helm charts. Every directory under `charts/` is an applicatio
 | --- | --- |
 | `charts/<chart>/` | Application charts, flat: there are no `stable`/`incubator` trains and no library chart here. |
 | `.woodpecker/release-helm-charts.yml` | CI: packages every chart and publishes it to `oci://ghcr.io/arch-anes/charts` on a push to `main`. |
-| `renovate.json` | Renovate: image tags/digests, `common` dependency and `values.schema.json` schema references. |
+| `renovate.json` | Renovate: image tags/digests and the `common` dependency. |
 
 Every `Chart.yaml` sets `annotations.org.opencontainers.image.source` to this repository so GHCR links new packages to it.
 
@@ -49,7 +49,7 @@ The upstream instructions describe the layout and tooling of the `truecharts` re
 
 - `charts/<train>/<chart>/` (e.g. `charts/stable/<chart>/`, `charts/incubator/<chart>/`) maps to `charts/<chart>/`. There are no trains and no incubator-to-stable promotion.
 - Upstream tooling is not available and must not be copied in: `.github/scripts/tc-lint.sh`, `.github/scripts/embed_common_schema.sh`, `run_common_tests.sh`, `forgetool` and the install tests. Validate with Helm instead.
-- `values.schema.json` references the published `common` schema by URL; keep that pattern and bump the URL when the `common` dependency changes.
+- Helm 4.3.3+ rejects external `$ref`s in `values.schema.json`, so do not commit a URL or file schema reference. The release workflow generates `values.schema.json` from the pulled `common` chart before packaging. For local validation, generate it the same way and remove it afterwards.
 - Unlike upstream, `Chart.lock` is committed here. Refresh it with `helm dependency build` only when a dependency changes, and never commit the pulled `charts/<chart>/charts/` directory or `*.tgz` files.
 - The upstream golden rules and security rules still apply: minimal changes, a SemVer `version` bump in `Chart.yaml` per chart change, no secrets, digest-pinned images, no `lookup` or `randAlphaNum`, and KISS values (no custom switching logic). Do not restructure or mass-refactor existing charts just to match upstream; keep changes scoped to the task.
 
@@ -59,8 +59,10 @@ Install the latest Helm if it is missing (see the upstream toolchain rules), the
 
 ```sh
 helm dependency build charts/<chart>
+tar -xOzf charts/<chart>/charts/common-*.tgz common/values.schema.json > charts/<chart>/values.schema.json
 helm lint --strict charts/<chart>
 helm template test charts/<chart> >/dev/null
+rm -f charts/<chart>/values.schema.json
 ```
 
 Afterwards remove the pulled dependencies with `rm -rf charts/<chart>/charts` and restore the lock with `git checkout -- charts/<chart>/Chart.lock` when your change did not alter dependencies. Report in your summary which checks you ran, or why you could not run them.
