@@ -28,10 +28,11 @@ steps:
       - for chart in charts/*/; do helm dependency update "$chart"; done
       - |
         set -eu
-        for chart in charts/*/; do
-          for common in "${chart}charts"/common-*.tgz; do
+        for chart in charts/*; do
+          [ -d "$chart" ] || continue
+          for common in "$chart"/charts/common-*.tgz; do
             [ -f "$common" ] || continue
-            tar -xOzf "$common" common/values.schema.json > "${chart}values.schema.json"
+            tar -xOzf "$common" common/values.schema.json > "$chart/values.schema.json"
             break
           done
         done
