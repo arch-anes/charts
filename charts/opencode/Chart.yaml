@@ -2,13 +2,13 @@ apiVersion: v2
 name: opencode
 description: A web-based instance of OpenCode AI coding agent with Podman support
 type: application
-version: 2.7.2
+version: 2.7.3
 appVersion: 2.5.1 # renovate: image=ghcr.io/arch-anes/opencode
 annotations:
   org.opencontainers.image.source: https://github.com/arch-anes/charts
 dependencies:
   - name: common
-    version: 32.15.0
+    version: 32.15.1
     repository: oci://oci.trueforge.org/truecharts
     condition: ""
     alias: ""
