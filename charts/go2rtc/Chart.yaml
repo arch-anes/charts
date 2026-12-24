@@ -2,13 +2,13 @@ apiVersion: v2
 name: go2rtc
 description: A Helm chart for go2rtc based on the trueforge common library
 type: application
-version: 0.5.0
+version: 0.6.0
 appVersion: 1.11.0 # renovate: image=alexxit/go2rtc
 annotations:
   org.opencontainers.image.source: https://github.com/arch-anes/charts
 dependencies:
   - name: common
-    version: 32.16.0
+    version: 32.20.0
     repository: oci://oci.trueforge.org/truecharts
     condition: ""
     alias: ""
