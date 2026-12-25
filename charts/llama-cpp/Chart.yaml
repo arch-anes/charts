@@ -2,13 +2,13 @@ apiVersion: v2
 name: llama-cpp
 description: A Helm chart for llama.cpp server based on trueforge common library
 type: application
-version: 1.6.1
+version: 1.7.0
 appVersion: b13681 # renovate: image=ghcr.io/ggml-org/llama.cpp
 annotations:
   org.opencontainers.image.source: https://github.com/arch-anes/charts
 dependencies:
   - name: common
-    version: 32.16.0
+    version: 32.20.0
     repository: oci://oci.trueforge.org/truecharts
     condition: ""
     alias: ""
