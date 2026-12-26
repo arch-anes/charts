@@ -2,13 +2,13 @@ apiVersion: v2
 name: zfs-exporter
 description: A Helm chart for zfs_exporter based on trueforge common library
 type: application
-version: 1.4.0
+version: 1.5.0
 appVersion: v2.5.2 # renovate: image=ghcr.io/pdf/zfs_exporter
 annotations:
   org.opencontainers.image.source: https://github.com/arch-anes/charts
 dependencies:
   - name: common
-    version: 32.16.0
+    version: 32.21.0
     repository: oci://oci.trueforge.org/truecharts
     condition: ""
     alias: ""
