@@ -299,7 +299,7 @@
           },
           "editorMode": "code",
           "expr": "sum(irate(auth_success{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
-          "legendFormat": "Success: {{namespace}}-{{job}}",
+          "legendFormat": "Success: ${namespace}-${job}",
           "range": true,
           "refId": "A"
         },
@@ -312,7 +312,7 @@
           "expr": "sum(irate(auth_error{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "Error: {{namespace}}-{{job}}",
+          "legendFormat": "Error: ${namespace}-${job}",
           "range": true,
           "refId": "B"
         },
@@ -325,7 +325,7 @@
           "expr": "sum(irate(auth_failed{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "Failed: {{namespace}}-{{job}}",
+          "legendFormat": "Failed: ${namespace}-${job}",
           "range": true,
           "refId": "C"
         }
@@ -1007,7 +1007,7 @@
           },
           "editorMode": "code",
           "expr": "sum(irate(store_data_read{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
-          "legendFormat": "Read: {{namespace}}-{{job}}",
+          "legendFormat": "Read: ${namespace}-${job}",
           "range": true,
           "refId": "A"
         },
@@ -1020,7 +1020,7 @@
           "expr": "sum(irate(store_data_write{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "Write: {{namespace}}-{{job}}",
+          "legendFormat": "Write: ${namespace}-${job}",
           "range": true,
           "refId": "B"
         },
@@ -1033,7 +1033,7 @@
           "expr": "sum(irate(store_data_iterate{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "Iterate: {{namespace}}-{{job}}",
+          "legendFormat": "Iterate: ${namespace}-${job}",
           "range": true,
           "refId": "C"
         }
@@ -1134,7 +1134,7 @@
           },
           "editorMode": "code",
           "expr": "sum(irate(store_blob_read{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
-          "legendFormat": "Read: {{namespace}}-{{job}}",
+          "legendFormat": "Read: ${namespace}-${job}",
           "range": true,
           "refId": "A"
         },
@@ -1147,7 +1147,7 @@
           "expr": "sum(irate(store_blob_write{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "Write: {{namespace}}-{{job}}",
+          "legendFormat": "Write: ${namespace}-${job}",
           "range": true,
           "refId": "B"
         }
@@ -1261,7 +1261,7 @@
           },
           "editorMode": "code",
           "expr": "sum(irate(delivery_attempt_start{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
-          "legendFormat": "Start: {{namespace}}-{{job}}",
+          "legendFormat": "Start: ${namespace}-${job}",
           "range": true,
           "refId": "A"
         },
@@ -1274,7 +1274,7 @@
           "expr": "sum(irate(delivery_completed{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "Competed: {{namespace}}-{{job}}",
+          "legendFormat": "Competed: ${namespace}-${job}",
           "range": true,
           "refId": "B"
         },
@@ -1287,7 +1287,7 @@
           "expr": "sum(irate(delivery_delivered{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "Delivered: {{namespace}}-{{job}}",
+          "legendFormat": "Delivered: ${namespace}-${job}",
           "range": true,
           "refId": "D"
         },
@@ -1300,7 +1300,7 @@
           "expr": "sum(irate(delivery_dsn_success{namespace=~\"$namespace\",job=~\"$job\"}[$__rate_interval])) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "DSN success: {{namespace}}-{{job}}",
+          "legendFormat": "DSN success: ${namespace}-${job}",
           "range": true,
           "refId": "C"
         }
@@ -1400,7 +1400,7 @@
           "expr": "sum(delivery_active_connections{namespace=~\"$namespace\",job=~\"$job\"}) without (instance,pod,endpoint,container,service)",
           "hide": false,
           "instant": false,
-          "legendFormat": "Active: {{namespace}}-{{job}}",
+          "legendFormat": "Active: ${namespace}-${job}",
           "range": true,
           "refId": "A"
         },
@@ -1411,7 +1411,7 @@
           },
           "editorMode": "code",
           "expr": "sum(delivery_attempt_start{namespace=~\"$namespace\",job=~\"$job\"}-delivery_completed{namespace=~\"$namespace\",job=~\"$job\"}) without (instance,pod,endpoint,container,service)",
-          "legendFormat": "Not complete: {{namespace}}-{{job}}",
+          "legendFormat": "Not complete: ${namespace}-${job}",
           "range": true,
           "refId": "B"
         }

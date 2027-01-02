@@ -261,7 +261,7 @@ secret:
       # Replace before first start. Used by the recovery administrator and the
       # runtime-config Job.
       FALLBACK_ADMIN_SECRET: PLACEHOLDERFALLBACKADMINSECRET
-      # Basic auth credentials used by the ServiceMonitor.
+      # Available to the runtime configuration for metrics authentication.
       METRICS_USERNAME: scrape_metrics_user
       METRICS_SECRET: PLACEHOLDERMETRICSSECRET
 configmap:
@@ -274,6 +274,14 @@ configmap:
         {{- range .Values.stalwart.runtimeConfig }}
         {{ tpl (toRawJson .) $ }}
         {{- end }}
+  grafana-dashboard:
+    enabled: false
+    labels:
+      grafana_dashboard: "1"
+    annotations: {}
+    data:
+      dashboard.json: |
+        {{ .Files.Get "grafana_dashboards/my.json" }}
 # See https://stalw.art/docs/configuration/declarative-deployments/
 # Each runtimeConfig entry is written as an NDJSON line and applied by the
 # post-install/post-upgrade Job. Entries are rendered with Helm tpl and the Job
@@ -408,14 +416,11 @@ ingressRouteTCP:
     tls:
       passthrough: true
 
-prometheus:
-  servicemonitor:
+metrics:
+  main:
     enabled: false
-    labels: {}
-
-grafana:
-  dashboards:
-    enabled: false
-    labels:
-      grafana_dashboard: "1"
-    annotations: {}
+    type: servicemonitor
+    targetSelector: main
+    endpoints:
+      - port: main
+        path: /metrics/prometheus
