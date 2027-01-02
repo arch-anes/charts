@@ -1,20 +1,23 @@
-# the chart runs Stalwart in recovery mode by default, where the management
-# API listens on 8080
-service:
-  ports:
-    http: 8080
+# yaml-language-server: $schema=../values.schema.json
+stalwart:
+  runtimeConfig:
+    - "@type": upsert
+      object: Domain
+      matchOn:
+        - name
+      value:
+        example:
+          name: example.test
+          description: ${DOMAIN_DESCRIPTION}
 
-runtimeConfig:
-  - "@type": upsert
-    object: Domain
-    matchOn:
-      - name
-    value:
-      example:
-        name: example.test
-        description: ${DOMAIN_DESCRIPTION}
-
-runtimeConfigJob:
-  env:
-    - name: DOMAIN_DESCRIPTION
-      value: Domain configured by Helm
+workload:
+  apply-config:
+    podSpec:
+      initContainers:
+        wait-for-stalwart:
+          env:
+            DOMAIN_DESCRIPTION: Domain configured by Helm
+      containers:
+        apply-config:
+          env:
+            DOMAIN_DESCRIPTION: Domain configured by Helm

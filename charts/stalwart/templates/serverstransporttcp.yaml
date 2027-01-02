@@ -1,12 +1,16 @@
-{{- if .Values.traefik.enabled }}
+{{- if .Values.ingressRouteTCP -}}
+{{- range $name, $config := .Values.ingressRouteTCP -}}
+{{- if and $config.enabled $config.proxyProtocol -}}
 ---
 apiVersion: traefik.io/v1alpha1
 kind: ServersTransportTCP
 metadata:
-  name: {{ include "stalwart-mail.fullname" . }}
+  name: {{ include "tc.v1.common.lib.chart.names.fullname" $ }}-{{ $name }}
   labels:
-    {{- include "stalwart-mail.labels" . | nindent 4 }}
+    {{- include "tc.v1.common.lib.metadata.allLabels" $ | nindent 4 }}
 spec:
   proxyProtocol:
-    version: 2
-{{- end }}
+    {{- toYaml $config.proxyProtocol | nindent 4 }}
+{{ end }}
+{{ end }}
+{{ end }}
