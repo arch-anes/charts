@@ -1,9 +1,17 @@
+# yaml-language-server: $schema=../values.schema.json
 service:
-  ipFamilies:
-    - IPv6
+  main:
+    ipFamilies:
+      - IPv6
+  twake:
+    ipFamilies:
+      - IPv6
 
-webclients:
+workload:
   twake:
     enabled: true
-    ingress:
-      enabled: true
+
+ingress:
+  twake:
+    enabled: true
+    primary: true
