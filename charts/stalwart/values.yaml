@@ -275,7 +275,9 @@ configmap:
         {{ tpl (toRawJson .) $ }}
         {{- end }}
   grafana-dashboard:
-    enabled: false
+    # Follow the ServiceMonitor state; override to false to disable the
+    # dashboard independently.
+    enabled: "{{ .Values.metrics.main.enabled }}"
     labels:
       grafana_dashboard: "1"
     annotations: {}

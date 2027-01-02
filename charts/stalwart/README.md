@@ -27,8 +27,8 @@ templates.
   `IngressRouteTCP` routes and per-route `ServersTransportTCP` objects when a
   route is enabled (requires Traefik >= v3.5.2 CRDs).
 - `metrics.main` enables the `common` ServiceMonitor for `/metrics/prometheus`.
-- `configmap.grafana-dashboard` enables the Grafana dashboard ConfigMap from the
-  bundled dashboard JSON.
+- The Grafana dashboard ConfigMap follows `metrics.main.enabled`; override
+  `configmap.grafana-dashboard.enabled: false` to disable it separately.
 - The chart runs in recovery mode by default (`STALWART_RECOVERY_MODE=1`) so the
   management API on port 8080 is available for the runtime-config Job.
 
