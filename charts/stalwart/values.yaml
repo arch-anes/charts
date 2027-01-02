@@ -14,21 +14,6 @@ imageCli:
   tag: "2.0.2"
   pullPolicy: IfNotPresent
 
-twakeImage:
-  repository: ghcr.io/linagora/tmail-web
-  tag: "v0.45.4"
-  pullPolicy: IfNotPresent
-
-rootFrImage:
-  repository: ghcr.io/root-fr/jmap-webmail
-  tag: "1.7.3"
-  pullPolicy: IfNotPresent
-
-bulwarkLiteImage:
-  repository: ghcr.io/bulwarkmail/webmail-lite
-  tag: "1.26.4"
-  pullPolicy: IfNotPresent
-
 service:
   main:
     enabled: true
@@ -78,47 +63,6 @@ service:
         enabled: true
         port: 443
         protocol: tcp
-
-  twake:
-    enabled: "{{ .Values.workload.twake.enabled }}"
-    targetSelector: twake
-    type: ClusterIP
-    ipFamilyPolicy: SingleStack
-    ipFamilies:
-      - IPv4
-    ports:
-      http:
-        enabled: true
-        primary: true
-        port: 80
-        protocol: http
-  rootfr:
-    enabled: "{{ .Values.workload.rootfr.enabled }}"
-    targetSelector: rootfr
-    type: ClusterIP
-    ipFamilyPolicy: SingleStack
-    ipFamilies:
-      - IPv4
-    ports:
-      http:
-        enabled: true
-        primary: true
-        port: 80
-        targetPort: 3000
-        protocol: http
-  bulwarklite:
-    enabled: "{{ .Values.workload.bulwarklite.enabled }}"
-    targetSelector: bulwarklite
-    type: ClusterIP
-    ipFamilyPolicy: SingleStack
-    ipFamilies:
-      - IPv4
-    ports:
-      http:
-        enabled: true
-        primary: true
-        port: 80
-        protocol: http
 
 workload:
   main:
@@ -261,120 +205,6 @@ workload:
             runAsUser: 65532
             runAsGroup: 65532
 
-  # Optional webmail clients. Enable a workload
-  # (workload.twake.enabled, workload.rootfr.enabled or
-  # workload.bulwarklite.enabled) to deploy it. The matching
-  # service and configmap/secret are created automatically.
-  twake:
-    enabled: false
-    type: Deployment
-    podSpec:
-      containers:
-        twake:
-          enabled: true
-          primary: true
-          imageSelector: twakeImage
-          envFrom:
-            - secretRef:
-                name: env
-          probes:
-            liveness:
-              enabled: true
-              type: http
-              port: 80
-              path: /
-              spec:
-                initialDelaySeconds: 5
-                periodSeconds: 10
-            readiness:
-              enabled: true
-              type: http
-              port: 80
-              path: /
-              spec:
-                initialDelaySeconds: 30
-                periodSeconds: 10
-            startup:
-              enabled: false
-          securityContext:
-            # The nginx-based webclient images bind port 80 as root.
-            runAsUser: 0
-            runAsGroup: 0
-            readOnlyRootFilesystem: false
-  rootfr:
-    enabled: false
-    type: Deployment
-    podSpec:
-      containers:
-        rootfr:
-          enabled: true
-          primary: true
-          imageSelector: rootFrImage
-          env:
-            APP_NAME: "My Stalwart Webmail"
-            JMAP_SERVER_URL: "https://{{ (.Values.ingress.main.hosts | first).host }}/"
-            SESSION_SECRET:
-              secretKeyRef:
-                name: rootfr
-                key: session_secret
-          probes:
-            liveness:
-              enabled: true
-              type: http
-              port: 3000
-              path: /api/health
-              spec:
-                initialDelaySeconds: 5
-                periodSeconds: 10
-            readiness:
-              enabled: true
-              type: http
-              port: 3000
-              path: /api/health
-              spec:
-                initialDelaySeconds: 30
-                periodSeconds: 10
-            startup:
-              enabled: false
-          securityContext:
-            # The root-fr image writes its runtime files as root.
-            runAsUser: 0
-            runAsGroup: 0
-            readOnlyRootFilesystem: false
-  bulwarklite:
-    enabled: false
-    type: Deployment
-    podSpec:
-      containers:
-        bulwarklite:
-          enabled: true
-          primary: true
-          imageSelector: bulwarkLiteImage
-          probes:
-            liveness:
-              enabled: true
-              type: http
-              port: 80
-              path: /lite-build.json
-              spec:
-                initialDelaySeconds: 5
-                periodSeconds: 10
-            readiness:
-              enabled: true
-              type: http
-              port: 80
-              path: /lite-build.json
-              spec:
-                initialDelaySeconds: 30
-                periodSeconds: 10
-            startup:
-              enabled: false
-          securityContext:
-            # The nginx-based webclient images bind port 80 as root.
-            runAsUser: 0
-            runAsGroup: 0
-            readOnlyRootFilesystem: false
-
 persistence:
   data:
     enabled: true
@@ -424,38 +254,6 @@ persistence:
     targetSelector:
       main:
         main: {}
-  # Webmail client configuration files.
-  twake-env:
-    enabled: "{{ .Values.workload.twake.enabled }}"
-    type: configmap
-    objectName: twake
-    mountPath: /usr/share/nginx/html/assets/env.file
-    subPath: env.file
-    readOnly: true
-    targetSelector:
-      twake:
-        twake: {}
-  twake-dashboard:
-    enabled: "{{ .Values.workload.twake.enabled }}"
-    type: configmap
-    objectName: twake
-    mountPath: /usr/share/nginx/html/assets/configurations/app_dashboard.json
-    subPath: app_dashboard.json
-    readOnly: true
-    targetSelector:
-      twake:
-        twake: {}
-  bulwarklite-config:
-    enabled: "{{ .Values.workload.bulwarklite.enabled }}"
-    type: configmap
-    objectName: bulwarklite
-    mountPath: /usr/share/nginx/html/config.json
-    subPath: config.json
-    readOnly: true
-    targetSelector:
-      bulwarklite:
-        bulwarklite: {}
-
 secret:
   env:
     enabled: true
@@ -466,12 +264,6 @@ secret:
       # Basic auth credentials used by the ServiceMonitor.
       METRICS_USERNAME: scrape_metrics_user
       METRICS_SECRET: PLACEHOLDERMETRICSSECRET
-  rootfr:
-    enabled: "{{ .Values.workload.rootfr.enabled }}"
-    data:
-      # Replace before first start with a unique random value.
-      session_secret: PLACEHOLDERROOTFRSESSIONSECRET
-
 configmap:
   config:
     enabled: true
@@ -482,27 +274,6 @@ configmap:
         {{- range .Values.stalwart.runtimeConfig }}
         {{ tpl (toRawJson .) $ }}
         {{- end }}
-  twake:
-    enabled: "{{ .Values.workload.twake.enabled }}"
-    data:
-      env.file: |
-        APP_GRID_AVAILABLE="supported"
-        DOMAIN_REDIRECT_URL="https://{{ (.Values.ingress.twake.hosts | first).host }}"
-        FORCE_EMAIL_QUERY="false"
-        FORWARD_WARNING_MESSAGE=""
-        OIDC_SCOPES="openid,profile,email,offline_access"
-        PLATFORM="other"
-        SERVER_URL="https://{{ (.Values.ingress.main.hosts | first).host }}/"
-        WEB_OIDC_CLIENT_ID="teammail-web"
-        WS_ECHO_PING="true"
-      app_dashboard.json: |
-        {"apps":[{"appLink":"https://{{ (.Values.ingress.main.hosts | first).host }}","name":"Administration","publicIconUri":"https://{{ (.Values.ingress.main.hosts | first).host }}/apple-touch-icon.png"}]}
-  bulwarklite:
-    enabled: "{{ .Values.workload.bulwarklite.enabled }}"
-    data:
-      config.json: |
-        {"appName":"Bulwark Webmail","jmapServerUrl":"https://{{ (.Values.ingress.main.hosts | first).host }}/","allowCustomJmapEndpoint":false,"rememberMeEnabled":true,"demoMode":false}
-
 # See https://stalw.art/docs/configuration/declarative-deployments/
 # Each runtimeConfig entry is written as an NDJSON line and applied by the
 # post-install/post-upgrade Job. Entries are rendered with Helm tpl and the Job
@@ -549,46 +320,6 @@ ingress:
           - path: /
             pathType: ImplementationSpecific
     tls: []
-  twake:
-    enabled: false
-    primary: false
-    ingressClassName: ""
-    annotations: {}
-    targetSelector:
-      twake: http
-    hosts:
-      - host: chart-example.local
-        paths:
-          - path: /
-            pathType: ImplementationSpecific
-    tls: []
-  rootfr:
-    enabled: false
-    primary: false
-    ingressClassName: ""
-    annotations: {}
-    targetSelector:
-      rootfr: http
-    hosts:
-      - host: chart-example.local
-        paths:
-          - path: /
-            pathType: ImplementationSpecific
-    tls: []
-  bulwarklite:
-    enabled: false
-    primary: false
-    ingressClassName: ""
-    annotations: {}
-    targetSelector:
-      bulwarklite: http
-    hosts:
-      - host: chart-example.local
-        paths:
-          - path: /
-            pathType: ImplementationSpecific
-    tls: []
-
 certificate:
   cert:
     enabled: false

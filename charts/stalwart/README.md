@@ -4,7 +4,7 @@ A [Stalwart Mail Server](https://stalw.art/) chart built on the TrueForge
 `common` library.
 
 The chart runs Stalwart as a StatefulSet and renders all supporting objects
-(Service, PVC, ConfigMap, Secret, probes, ingress and optional webmail clients)
+(Service, PVC, ConfigMap, Secret, probes and ingress)
 through the `common` library. Only the features that `common` cannot express
 directly have small chart templates: Traefik TCP routing, the Grafana dashboard
 ConfigMap and the optional basic-auth ServiceMonitor.
@@ -26,11 +26,6 @@ ConfigMap and the optional basic-auth ServiceMonitor.
 - `ingress.main` exposes HTTP endpoints. `ingressRouteTCP` creates Traefik
   `IngressRouteTCP` routes and per-route `ServersTransportTCP` objects when a
   route is enabled (requires Traefik >= v3.5.2 CRDs).
-- Optional webmail clients are deployed with `workload.twake.enabled`,
-  `workload.rootfr.enabled` and `workload.bulwarklite.enabled`. The matching
-  Services, ConfigMaps and the Root-FR Secret are enabled automatically; enable
-  the matching `ingress.<name>` and mark one enabled ingress `primary: true`
-  when `ingress.main` is disabled.
 - The chart runs in recovery mode by default (`STALWART_RECOVERY_MODE=1`) so the
   management API on port 8080 is available for the runtime-config Job.
 
@@ -42,8 +37,6 @@ The chart ships visible placeholders. Replace them before the first start:
   used by the recovery administrator and the runtime-config Job.
 - `secret.env.data.METRICS_SECRET` (`PLACEHOLDERMETRICSSECRET`) and
   `METRICS_USERNAME` are used by the ServiceMonitor when enabled.
-- `secret.rootfr.data.session_secret` (`PLACEHOLDERROOTFRSESSIONSECRET`) is used
-  when the Root-FR webmail client is enabled.
 
 ## Probes
 
@@ -70,4 +63,3 @@ value mappings are:
 | `grafana.dashboards` | `grafana.dashboards` (same key) |
 | `extraManifests` | `extraTpl` |
 | `certificate.certmanager` / `certificate.secretName` | `certificate.cert` / `persistence.certificate` |
-| `webclients.twake` / `rootfr` / `bulwarkLite` | `workload.twake` / `workload.rootfr` / `workload.bulwarklite` |
